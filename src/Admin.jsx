@@ -1,0 +1,870 @@
+import { useEffect, useState } from "react";
+import { supabase } from "./lib/supabase";
+
+function createSlug(name) {
+  return name
+    .toLowerCase()
+    .trim()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9\s-]/g, "")
+    .replace(/\s+/g, "-")
+    .replace(/-+/g, "-");
+}
+export default function Admin() {
+  const [session, setSession] = useState(null);
+  const [checking, setChecking] = useState(true);
+
+  const [rsvps, setRsvps] = useState([]);
+  const [wishes, setWishes] = useState([]);
+
+  const [loading, setLoading] = useState(false);
+  const [guests, setGuests] = useState([]);
+  const [importing, setImporting] = useState(false);
+  const [importMessage, setImportMessage] = useState("");
+  const [guestPage, setGuestPage] = useState(1);
+  const guestsPerPage = 5;
+
+  const [guestSearch, setGuestSearch] = useState("");
+  const [showAddGuest, setShowAddGuest] = useState(false);
+  const [newGuestName, setNewGuestName] = useState("");
+  const [addingGuest, setAddingGuest] = useState(false);
+  const [addGuestMessage, setAddGuestMessage] = useState("");
+
+  const loadGuests = async () => {
+    const { data, error } = await supabase
+      .from("guests")
+      .select("*")
+      .order("created_at", {
+        ascending: false,
+      });
+
+    if (error) {
+      console.error("Guest error:", error);
+      return;
+    }
+
+    setGuests(data || []);
+  };
+
+  const handleGuestCSV = async (e) => {
+    const file = e.target.files?.[0];
+
+    if (!file) return;
+
+    try {
+      setImporting(true);
+      setImportMessage("");
+
+      const text = await file.text();
+
+      const lines = text
+        .split(/\r?\n/)
+        .map((line) => line.trim())
+        .filter(Boolean);
+
+      if (lines.length < 2) {
+        throw new Error("CSV belum memiliki data tamu.");
+      }
+
+      const headers = lines[0]
+        .split(",")
+        .map((header) => header.trim().toLowerCase());
+
+      const nameIndex = headers.findIndex(
+        (header) => header === "nama" || header === "name",
+      );
+
+      if (nameIndex === -1) {
+        throw new Error('CSV harus memiliki kolom "Nama" atau "Name".');
+      }
+
+      const names = lines
+        .slice(1)
+        .map((line) => {
+          const columns = line.split(",");
+
+          return columns[nameIndex]?.replace(/^"|"$/g, "").trim();
+        })
+        .filter(Boolean);
+
+      if (names.length === 0) {
+        throw new Error("Tidak ada nama tamu yang ditemukan.");
+      }
+
+      const guestsToInsert = names.map((name) => ({
+        name,
+        slug: createSlug(name),
+      }));
+
+      const { error } = await supabase.from("guests").upsert(guestsToInsert, {
+        onConflict: "slug",
+      });
+
+      if (error) {
+        throw error;
+      }
+
+      setImportMessage(`${names.length} tamu berhasil diimport.`);
+
+      await loadGuests();
+    } catch (error) {
+      console.error("Import guest error:", error);
+
+      setImportMessage(error.message || "Gagal mengimport tamu.");
+    } finally {
+      setImporting(false);
+
+      e.target.value = "";
+    }
+  };
+
+  const deleteGuest = async (id, name) => {
+    const confirmed = window.confirm(`Hapus tamu "${name}"?`);
+
+    if (!confirmed) return;
+
+    const { error } = await supabase.from("guests").delete().eq("id", id);
+
+    if (error) {
+      console.error("Delete guest error:", error);
+
+      setImportMessage("Gagal menghapus tamu.");
+
+      return;
+    }
+
+    setGuests((current) => current.filter((guest) => guest.id !== id));
+
+    setImportMessage(`"${name}" berhasil dihapus.`);
+  };
+
+  useEffect(() => {
+    checkSession();
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      setSession(session);
+      setChecking(false);
+    });
+
+    return () => {
+      subscription.unsubscribe();
+    };
+  }, []);
+
+  const checkSession = async () => {
+    const {
+      data: { session },
+    } = await supabase.auth.getSession();
+
+    setSession(session);
+    setChecking(false);
+  };
+
+  const loadData = async () => {
+    setLoading(true);
+
+    const { data: rsvpData, error: rsvpError } = await supabase
+      .from("rsvps")
+      .select("*")
+      .order("created_at", {
+        ascending: false,
+      });
+
+    const { data: wishesData, error: wishesError } = await supabase
+      .from("wishes")
+      .select("*")
+      .order("created_at", {
+        ascending: false,
+      });
+
+    if (rsvpError) {
+      console.error("RSVP error:", rsvpError);
+    }
+
+    if (wishesError) {
+      console.error("Wishes error:", wishesError);
+    }
+
+    setRsvps(rsvpData || []);
+    setWishes(wishesData || []);
+
+    setLoading(false);
+  };
+
+  useEffect(() => {
+    if (session) {
+      loadData();
+      loadGuests();
+    }
+  }, [session]);
+
+  const logout = async () => {
+    await supabase.auth.signOut();
+  };
+
+  if (checking) {
+    return (
+      <div className="admin-page">
+        <div className="admin-loading">Memeriksa login...</div>
+      </div>
+    );
+  }
+
+  if (!session) {
+    return <AdminLogin />;
+  }
+
+  const hadir = rsvps.filter(
+    (item) => item.attendance === "Iya, saya akan datang",
+  ).length;
+
+  const ragu = rsvps.filter(
+    (item) => item.attendance === "Saya masih ragu",
+  ).length;
+
+  const tidakHadir = rsvps.filter(
+    (item) => item.attendance === "Maaf, saya tidak bisa datang",
+  ).length;
+
+  const totalGuests = rsvps
+    .filter((item) => item.attendance === "Iya, saya akan datang")
+    .reduce((total, item) => total + Number(item.guests || 0), 0);
+  const addGuest = async (e) => {
+    e.preventDefault();
+
+    const name = newGuestName.trim();
+
+    if (!name) {
+      setAddGuestMessage("Nama tamu wajib diisi.");
+      return;
+    }
+
+    setAddingGuest(true);
+    setAddGuestMessage("");
+
+    // Cek apakah nama sudah ada
+    const { data: existingGuest, error: checkError } = await supabase
+      .from("guests")
+      .select("id, name")
+      .ilike("name", name);
+
+    if (checkError) {
+      console.error("Check guest error:", checkError);
+      setAddGuestMessage("Gagal memeriksa nama tamu.");
+      setAddingGuest(false);
+      return;
+    }
+
+    if (existingGuest && existingGuest.length > 0) {
+      setAddGuestMessage("Nama tamu tersebut sudah ada.");
+      setAddingGuest(false);
+      return;
+    }
+
+    const token = crypto.randomUUID().replace(/-/g, "");
+
+    const { data, error } = await supabase
+      .from("guests")
+      .insert([
+        {
+          name,
+          token,
+          slug: createSlug(name),
+        },
+      ])
+      .select()
+      .single();
+
+    if (error) {
+      console.error("Add guest error:", error);
+      setAddGuestMessage("Tamu gagal ditambahkan.");
+      setAddingGuest(false);
+      return;
+    }
+
+    setGuests((current) => [data, ...current]);
+
+    setNewGuestName("");
+    setAddGuestMessage("Tamu berhasil ditambahkan.");
+    setAddingGuest(false);
+  };
+
+  const filteredGuests = guests.filter((guest) =>
+    guest.name?.toLowerCase().includes(guestSearch.toLowerCase()),
+  );
+  const totalGuestPages = Math.ceil(filteredGuests.length / guestsPerPage);
+
+  const guestStartIndex = (guestPage - 1) * guestsPerPage;
+
+  const paginatedGuests = filteredGuests.slice(
+    guestStartIndex,
+    guestStartIndex + guestsPerPage,
+  );
+  return (
+    <div className="admin-page">
+      <header className="admin-header">
+        <div>
+          <div className="eyebrow">Wedding Administration</div>
+
+          <h1>Rifka & Imam</h1>
+
+          <p>RSVP & Wedding Wishes</p>
+        </div>
+
+        <button className="button button--gold" onClick={logout}>
+          Logout
+        </button>
+      </header>
+
+      <main className="admin-content">
+        {/* =========================
+            STATISTICS
+        ========================= */}
+
+        <section className="admin-stats">
+          <StatCard title="Total RSVP" value={rsvps.length} />
+
+          <StatCard title="Akan Hadir" value={hadir} />
+
+          <StatCard title="Masih Ragu" value={ragu} />
+
+          <StatCard title="Tidak Hadir" value={tidakHadir} />
+
+          <StatCard title="Total Tamu" value={totalGuests} />
+        </section>
+
+        {/* =========================
+            RSVP
+        ========================= */}
+
+        <section className="admin-card">
+          <div className="admin-card__header">
+            <div>
+              <div className="eyebrow">Guest Confirmation</div>
+
+              <h2>Daftar RSVP</h2>
+            </div>
+
+            <div className="admin-actions">
+              <button className="button" onClick={loadData} disabled={loading}>
+                {loading ? "Memuat..." : "Refresh"}
+              </button>
+
+              <button
+                className="button button--gold"
+                onClick={() => exportRSVP(rsvps)}
+                disabled={rsvps.length === 0}
+              >
+                Export CSV
+              </button>
+            </div>
+          </div>
+
+          <div className="admin-table-wrapper">
+            <table className="admin-table">
+              <thead>
+                <tr>
+                  <th>Nama</th>
+                  <th>Jumlah</th>
+                  <th>Kehadiran</th>
+                  <th>Pesan</th>
+                  <th>Tanggal</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                {rsvps.length === 0 ? (
+                  <tr>
+                    <td colSpan="5">Belum ada RSVP.</td>
+                  </tr>
+                ) : (
+                  rsvps.map((item) => (
+                    <tr key={item.id}>
+                      <td>
+                        <strong>{item.name}</strong>
+                      </td>
+
+                      <td>{item.guests}</td>
+
+                      <td>
+                        <span className="admin-status">{item.attendance}</span>
+                      </td>
+
+                      <td>{item.message || "-"}</td>
+
+                      <td>{formatDate(item.created_at)}</td>
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </table>
+          </div>
+        </section>
+        {/* =========================
+              GUEST LIST
+          ========================= */}
+
+        <section className="admin-card">
+          <div className="admin-card__header">
+            <div>
+              <div className="eyebrow">Personalized Invitation</div>
+
+              <h2>Guest List</h2>
+
+              <p>Import daftar tamu dan buat link undangan personal.</p>
+            </div>
+
+            <label className="button button--gold admin-upload">
+              {importing ? "Importing..." : "Import CSV"}
+
+              <input
+                type="file"
+                accept=".csv"
+                hidden
+                disabled={importing}
+                onChange={handleGuestCSV}
+              />
+            </label>
+          </div>
+
+          {importMessage && (
+            <div className="admin-import-message">{importMessage}</div>
+          )}
+          <div className="admin-card__header">
+            <div>
+              <div className="eyebrow">Guest Management</div>
+              <h2>Daftar Tamu</h2>
+            </div>
+
+            <button
+              className="button button--gold"
+              onClick={() => {
+                setShowAddGuest(true);
+                setAddGuestMessage("");
+              }}
+            >
+              + Tambah Tamu
+            </button>
+          </div>
+
+          <div className="guest-toolbar">
+            <input
+              type="text"
+              placeholder="Cari nama tamu..."
+              value={guestSearch}
+              onChange={(e) => {
+                setGuestSearch(e.target.value);
+                setGuestPage(1);
+              }}
+            />
+
+            <span>
+              {filteredGuests.length} dari {guests.length} tamu
+            </span>
+          </div>
+          <div className="admin-table-wrapper">
+            <table className="admin-table">
+              <thead>
+                <tr>
+                  <th>Nama Tamu</th>
+                  <th>RSVP</th>
+                  <th>Jumlah</th>
+                  <th>Personalized Link</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                {guests.length === 0 ? (
+                  <tr>
+                    <td colSpan="5">Belum ada tamu.</td>
+                  </tr>
+                ) : (
+                  paginatedGuests.map((guest) => {
+                    const link = `${window.location.origin}/?guest=${guest.token}`;
+
+                    const rsvp = rsvps.find(
+                      (item) => item.guest_id === guest.id,
+                    );
+
+                    return (
+                      <tr key={guest.id}>
+                        <td>
+                          <strong>{guest.name}</strong>
+                        </td>
+                        <td>
+                          {rsvp ? (
+                            <span className="admin-status">
+                              {rsvp.attendance}
+                            </span>
+                          ) : (
+                            <span>Belum RSVP</span>
+                          )}
+                        </td>
+
+                        <td>{rsvp ? rsvp.guests : "-"}</td>
+                        <td>
+                          <small>{link}</small>
+                        </td>
+
+                        <td>
+                          <div className="admin-guest-actions">
+                            <button
+                              className="button"
+                              onClick={() => {
+                                navigator.clipboard.writeText(link);
+                              }}
+                            >
+                              Copy Link
+                            </button>
+
+                            <button
+                              className="button button--danger"
+                              onClick={() => deleteGuest(guest.id, guest.name)}
+                            >
+                              Hapus
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })
+                )}
+              </tbody>
+            </table>
+            <div className="admin-pagination">
+              <div className="admin-pagination__info">
+                Menampilkan{" "}
+                <strong>
+                  {filteredGuests.length === 0 ? 0 : guestStartIndex + 1}
+                </strong>
+                {"–"}
+                <strong>
+                  {Math.min(
+                    guestStartIndex + guestsPerPage,
+                    filteredGuests.length,
+                  )}
+                </strong>
+                {" dari "}
+                <strong>{filteredGuests.length}</strong> tamu
+              </div>
+
+              <div className="admin-pagination__controls">
+                <button
+                  className="button"
+                  disabled={guestPage === 1}
+                  onClick={() => setGuestPage((page) => Math.max(1, page - 1))}
+                >
+                  ← Sebelumnya
+                </button>
+
+                <span>
+                  Halaman <strong>{guestPage}</strong> dari{" "}
+                  <strong>{totalGuestPages || 1}</strong>
+                </span>
+
+                <button
+                  className="button"
+                  disabled={guestPage >= totalGuestPages}
+                  onClick={() =>
+                    setGuestPage((page) => Math.min(totalGuestPages, page + 1))
+                  }
+                >
+                  Berikutnya →
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+        {/* =========================
+            WISHES
+        ========================= */}
+
+        <section className="admin-card">
+          <div className="admin-card__header">
+            <div>
+              <div className="eyebrow">Wedding Wishes</div>
+
+              <h2>Doa & Ucapan</h2>
+            </div>
+          </div>
+
+          <div className="admin-wishes">
+            {wishes.length === 0 ? (
+              <p>Belum ada ucapan.</p>
+            ) : (
+              wishes.map((wish) => (
+                <article className="admin-wish" key={wish.id}>
+                  <strong>{wish.name}</strong>
+
+                  <p>{wish.message}</p>
+
+                  <small>{formatDate(wish.created_at)}</small>
+                </article>
+              ))
+            )}
+          </div>
+        </section>
+      </main>
+      {showAddGuest && (
+        <div className="modal-backdrop" onClick={() => setShowAddGuest(false)}>
+          <div className="modal" onClick={(e) => e.stopPropagation()}>
+            <button
+              className="modal__close"
+              onClick={() => setShowAddGuest(false)}
+            >
+              ×
+            </button>
+
+            <div className="eyebrow">Guest Management</div>
+
+            <h2>Tambah Tamu</h2>
+
+            <p>
+              Tambahkan tamu secara manual. Link personal akan dibuat otomatis.
+            </p>
+
+            <form onSubmit={addGuest} className="form">
+              <label>
+                Nama Tamu
+                <input
+                  type="text"
+                  value={newGuestName}
+                  onChange={(e) => setNewGuestName(e.target.value)}
+                  placeholder="Contoh: Pak Bambang"
+                  autoFocus
+                  required
+                />
+              </label>
+
+              <button
+                className="button button--gold"
+                type="submit"
+                disabled={addingGuest}
+              >
+                {addingGuest ? "Menambahkan..." : "Tambah Tamu"}
+              </button>
+
+              {addGuestMessage && (
+                <small className="success">{addGuestMessage}</small>
+              )}
+            </form>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* =========================
+   LOGIN
+========================= */
+
+function AdminLogin() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  const login = async (e) => {
+    e.preventDefault();
+
+    setLoading(true);
+    setError("");
+
+    const { error } = await supabase.auth.signInWithPassword({
+      email,
+      password,
+    });
+
+    if (error) {
+      setError("Email atau password salah.");
+    }
+
+    setLoading(false);
+  };
+
+  return (
+    <div className="admin-login">
+      <div className="admin-login__card">
+        <div className="eyebrow">Rifka & Imam</div>
+
+        <h1>Admin Login</h1>
+
+        <p>Masuk untuk melihat RSVP dan ucapan.</p>
+
+        <form className="form" onSubmit={login}>
+          <label>
+            Email
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="Email"
+              required
+            />
+          </label>
+
+          <label>
+            Password
+            <input
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="Password"
+              required
+            />
+          </label>
+
+          <button
+            className="button button--gold"
+            type="submit"
+            disabled={loading}
+          >
+            {loading ? "Masuk..." : "Login"}
+          </button>
+
+          {error && <small className="error">{error}</small>}
+        </form>
+      </div>
+    </div>
+  );
+}
+
+/* =========================
+   STAT CARD
+========================= */
+
+function StatCard({ title, value }) {
+  return (
+    <div className="admin-stat">
+      <span>{title}</span>
+
+      <strong>{value}</strong>
+    </div>
+  );
+}
+
+/* =========================
+   DATE FORMAT
+========================= */
+
+function formatDate(date) {
+  if (!date) return "-";
+
+  return new Date(date).toLocaleString("id-ID", {
+    dateStyle: "medium",
+    timeStyle: "short",
+  });
+}
+function exportRSVP(rsvps) {
+  if (!rsvps || rsvps.length === 0) {
+    return;
+  }
+
+  const headers = ["Nama", "Jumlah Tamu", "Kehadiran", "Pesan", "Tanggal"];
+
+  const rows = rsvps.map((item) => [
+    item.name || "",
+    item.guests || "",
+    item.attendance || "",
+    item.message || "",
+    formatDate(item.created_at),
+  ]);
+
+  const csv = [headers, ...rows]
+    .map((row) =>
+      row
+        .map((value) => {
+          const text = String(value).replace(/"/g, '""');
+
+          return `"${text}"`;
+        })
+        .join(","),
+    )
+    .join("\n");
+
+  // BOM supaya Excel membaca UTF-8 dengan benar
+  const blob = new Blob(["\uFEFF" + csv], {
+    type: "text/csv;charset=utf-8;",
+  });
+
+  const url = URL.createObjectURL(blob);
+
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "RSVP-Imam-Rifka.csv";
+
+  document.body.appendChild(link);
+
+  link.click();
+
+  document.body.removeChild(link);
+
+  URL.revokeObjectURL(url);
+}
+
+function parseCSV(text) {
+  const lines = text
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(Boolean);
+
+  if (lines.length < 2) {
+    return [];
+  }
+
+  const headers = lines[0]
+    .split(",")
+    .map((header) => header.trim().toLowerCase());
+
+  const nameIndex = headers.findIndex(
+    (header) => header === "nama" || header === "name",
+  );
+
+  if (nameIndex === -1) {
+    throw new Error('CSV harus memiliki kolom "Nama" atau "Name".');
+  }
+
+  return lines
+    .slice(1)
+    .map((line) => {
+      const columns = line.split(",");
+
+      return columns[nameIndex]?.replace(/^"|"$/g, "").trim();
+    })
+    .filter(Boolean);
+}
+
+async function importGuestsFromCSV(file) {
+  const text = await file.text();
+
+  const names = parseCSV(text);
+
+  if (names.length === 0) {
+    throw new Error("Tidak ada nama tamu yang ditemukan.");
+  }
+
+  const guests = names.map((name) => ({
+    name,
+    slug: createSlug(name),
+  }));
+
+  const { data, error } = await supabase
+    .from("guests")
+    .upsert(guests, {
+      onConflict: "slug",
+    })
+    .select();
+
+  if (error) {
+    throw error;
+  }
+
+  return data;
+}
