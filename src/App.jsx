@@ -489,9 +489,7 @@ function Gallery() {
               }}
             />
 
-            <div className="gallery__placeholder">
-              Photo {i + 1}
-            </div>
+            <div className="gallery__placeholder">Photo {i + 1}</div>
           </button>
         ))}
       </div>
@@ -1030,8 +1028,18 @@ export default function App() {
         .eq("token", guestToken)
         .single();
 
-      if (error || !data) {
+      if (error) {
         console.error("Guest error:", error);
+        console.error("Guest token:", guestToken);
+
+        setGuestInvalid(true);
+        setGuestLoading(false);
+        return;
+      }
+
+      if (!data) {
+        console.error("Guest tidak ditemukan:", guestToken);
+
         setGuestInvalid(true);
         setGuestLoading(false);
         return;
@@ -1078,16 +1086,16 @@ export default function App() {
     }
   };
   const openInvitation = async () => {
-  setOpened(true);
+    setOpened(true);
 
-  try {
-    await audioRef.current?.play();
-    setMusicOn(true);
-  } catch (error) {
-    console.error("Music play error:", error);
-    setMusicOn(false);
-  }
-};
+    try {
+      await audioRef.current?.play();
+      setMusicOn(true);
+    } catch (error) {
+      console.error("Music play error:", error);
+      setMusicOn(false);
+    }
+  };
   if (guestLoading) {
     return (
       <div className="opening">
@@ -1120,76 +1128,59 @@ export default function App() {
     );
   }
   if (!opened) {
+    return (
+      <>
+        <audio ref={audioRef} src="/music/wedding.mp3" loop preload="auto" />
+
+        <Opening guest={guest} onOpen={openInvitation} />
+      </>
+    );
+  }
+
   return (
     <>
-      <audio
-        ref={audioRef}
-        src="/music/wedding.mp3"
-        loop
-        preload="auto"
-      />
+      <audio ref={audioRef} src="/music/wedding.mp3" loop preload="auto" />
 
-      <Opening
-        guest={guest}
-        onOpen={openInvitation}
-      />
+      {!opened ? (
+        <Opening guest={guest} onOpen={openInvitation} />
+      ) : (
+        <>
+          <main>
+            <Hero />
+            <Quote />
+            <Couple />
+            <Countdown />
+            <Events />
+            <ExtraLinks />
+            <Story />
+            <Gallery />
+            <section className="gift-banner reveal">
+              <div className="gift-banner__inner">
+                <div>
+                  <div className="eyebrow">Wedding Gift</div>
+                  <h2>Tanda Kasih</h2>
+                  <p>
+                    Doa dan kehadiran Anda adalah hadiah terindah bagi kami.
+                  </p>
+                </div>
+                <button
+                  className="button button--gold"
+                  onClick={() => setGiftOpen(true)}
+                >
+                  <Icon name="gift" /> Klik di sini
+                </button>
+              </div>
+            </section>
+            <RSVP guestName={guest} guestId={guestId} guestToken={guestToken} />
+            <Wishes />
+            <Closing />
+          </main>
+
+          <BottomNav musicOn={musicOn} onMusic={toggleMusic} />
+
+          {giftOpen && <Gift onClose={() => setGiftOpen(false)} />}
+        </>
+      )}
     </>
   );
-}
-
-  return (
-  <>
-    <audio
-      ref={audioRef}
-      src="/music/wedding.mp3"
-      loop
-      preload="auto"
-    />
-
-    {!opened ? (
-      <Opening
-        guest={guest}
-        onOpen={openInvitation}
-      />
-    ) : (
-      <>
-       <main>
-        <Hero />
-        <Quote />
-        <Couple />
-        <Countdown />
-        <Events />
-        <ExtraLinks />
-        <Story />
-        <Gallery />
-        <section className="gift-banner reveal">
-          <div className="gift-banner__inner">
-            <div>
-              <div className="eyebrow">Wedding Gift</div>
-              <h2>Tanda Kasih</h2>
-              <p>Doa dan kehadiran Anda adalah hadiah terindah bagi kami.</p>
-            </div>
-            <button
-              className="button button--gold"
-              onClick={() => setGiftOpen(true)}
-            >
-              <Icon name="gift" /> Klik di sini
-            </button>
-          </div>
-        </section>
-        <RSVP guestName={guest} guestId={guestId} guestToken={guestToken} />
-        <Wishes />
-        <Closing />
-      </main>
-
-        <BottomNav
-          musicOn={musicOn}
-          onMusic={toggleMusic}
-        />
-
-        {giftOpen && <Gift onClose={() => setGiftOpen(false)} />}
-      </>
-    )}
-  </>
-);
 }
