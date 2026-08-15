@@ -419,13 +419,68 @@ function Story() {
 }
 
 function Gallery() {
+  const [selectedIndex, setSelectedIndex] = useState(null);
+
+  const images = wedding.gallery;
+
+  const closeModal = () => {
+    setSelectedIndex(null);
+  };
+
+  const nextImage = (e) => {
+    e?.stopPropagation();
+
+    setSelectedIndex((current) =>
+      current === images.length - 1 ? 0 : current + 1,
+    );
+  };
+
+  const prevImage = (e) => {
+    e?.stopPropagation();
+
+    setSelectedIndex((current) =>
+      current === 0 ? images.length - 1 : current - 1,
+    );
+  };
+
+  useEffect(() => {
+    if (selectedIndex === null) return;
+
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") {
+        closeModal();
+      }
+
+      if (e.key === "ArrowRight") {
+        nextImage();
+      }
+
+      if (e.key === "ArrowLeft") {
+        prevImage();
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [selectedIndex]);
+
   return (
     <section className="section gallery reveal">
       <div className="eyebrow">Our Moments</div>
+
       <h2>Gallery</h2>
+
       <div className="gallery__grid">
-        {wedding.gallery.map((src, i) => (
-          <div className={`gallery__item gallery__item--${i + 1}`} key={src}>
+        {images.map((src, i) => (
+          <button
+            className={`gallery__item gallery__item--${i + 1}`}
+            key={src}
+            type="button"
+            onClick={() => setSelectedIndex(i)}
+          >
             <img
               src={src}
               alt={`Rifka & Imam ${i + 1}`}
@@ -433,10 +488,58 @@ function Gallery() {
                 e.currentTarget.style.display = "none";
               }}
             />
-            <div className="gallery__placeholder">Photo {i + 1}</div>
-          </div>
+
+            <div className="gallery__placeholder">
+              Photo {i + 1}
+            </div>
+          </button>
         ))}
       </div>
+
+      {selectedIndex !== null && (
+        <div className="gallery-modal" onClick={closeModal}>
+          <button
+            className="gallery-modal__close"
+            onClick={closeModal}
+            type="button"
+            aria-label="Tutup"
+          >
+            ×
+          </button>
+
+          <button
+            className="gallery-modal__prev"
+            onClick={prevImage}
+            type="button"
+            aria-label="Foto sebelumnya"
+          >
+            ‹
+          </button>
+
+          <div
+            className="gallery-modal__content"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <img
+              src={images[selectedIndex]}
+              alt={`Rifka & Imam ${selectedIndex + 1}`}
+            />
+
+            <div className="gallery-modal__counter">
+              {selectedIndex + 1} / {images.length}
+            </div>
+          </div>
+
+          <button
+            className="gallery-modal__next"
+            onClick={nextImage}
+            type="button"
+            aria-label="Foto berikutnya"
+          >
+            ›
+          </button>
+        </div>
+      )}
     </section>
   );
 }
@@ -974,6 +1077,17 @@ export default function App() {
       }
     }
   };
+  const openInvitation = async () => {
+  setOpened(true);
+
+  try {
+    await audioRef.current?.play();
+    setMusicOn(true);
+  } catch (error) {
+    console.error("Music play error:", error);
+    setMusicOn(false);
+  }
+};
   if (guestLoading) {
     return (
       <div className="opening">
@@ -1005,12 +1119,41 @@ export default function App() {
       </div>
     );
   }
-  if (!opened) return <Opening guest={guest} onOpen={() => setOpened(true)} />;
-
+  if (!opened) {
   return (
     <>
-      <audio ref={audioRef} src="/music/wedding.mp3" loop preload="none" />
-      <main>
+      <audio
+        ref={audioRef}
+        src="/music/wedding.mp3"
+        loop
+        preload="auto"
+      />
+
+      <Opening
+        guest={guest}
+        onOpen={openInvitation}
+      />
+    </>
+  );
+}
+
+  return (
+  <>
+    <audio
+      ref={audioRef}
+      src="/music/wedding.mp3"
+      loop
+      preload="auto"
+    />
+
+    {!opened ? (
+      <Opening
+        guest={guest}
+        onOpen={openInvitation}
+      />
+    ) : (
+      <>
+       <main>
         <Hero />
         <Quote />
         <Couple />
@@ -1038,8 +1181,15 @@ export default function App() {
         <Wishes />
         <Closing />
       </main>
-      <BottomNav musicOn={musicOn} onMusic={toggleMusic} />
-      {giftOpen && <Gift onClose={() => setGiftOpen(false)} />}
-    </>
-  );
+
+        <BottomNav
+          musicOn={musicOn}
+          onMusic={toggleMusic}
+        />
+
+        {giftOpen && <Gift onClose={() => setGiftOpen(false)} />}
+      </>
+    )}
+  </>
+);
 }

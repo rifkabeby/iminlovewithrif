@@ -60,7 +60,7 @@ brideImages: [
     time: "08:00 – 09:30 AM",
     place: "Villa Srimanganti",
     address: "East Jakarta",
-    maps: "https://maps.google.com/",
+    maps: "https://maps.app.goo.gl/e75fFiEtonG3BDP99",
   },
 
   reception: {
@@ -68,7 +68,7 @@ brideImages: [
     time: "10:00 AM – 12:00 PM",
     place: "Villa Srimanganti",
     address: "East Jakarta",
-    maps: "https://maps.google.com/",
+    maps: "https://maps.app.goo.gl/e75fFiEtonG3BDP99",
   },
 
   liveWedding: "#",
@@ -97,5 +97,7 @@ brideImages: [
     "/images/gallery-4.jpg",
     "/images/gallery-5.jpg",
     "/images/gallery-6.jpg",
+    "/images/gallery-7.jpg",
+    "/images/gallery-8.jpg",
   ],
 };
