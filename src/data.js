@@ -42,14 +42,14 @@ brideImages: [
     name: "Imam",
     fullName: "Imam Patria Ranggis",
     parents: "First Son of Mr. Berdikari & Mrs. Mufidatul Azmi",
-    instagram: "#",
+    instagram: "https://www.instagram.com/imskeey/?hl=en",
   },
 
   bride: {
     name: "Rifka",
     fullName: "Rifka Beby Dwiayuni",
     parents: "Second Daughter of Mr. Bambang Suprayogo & the late Mrs. Riswidaressy",
-    instagram: "@rifkabeby",
+    instagram: "https://www.instagram.com/rifkabeby/?hl=en",
   },
 
   date: "12 September 2026",
@@ -98,6 +98,6 @@ brideImages: [
     "/images/gallery-5.jpg",
     "/images/gallery-6.jpg",
     "/images/gallery-7.jpg",
-    "/images/gallery-8.jpg",
+  
   ],
 };

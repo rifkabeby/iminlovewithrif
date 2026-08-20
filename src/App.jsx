@@ -110,7 +110,7 @@ function Opening({ onOpen, guest }) {
         </div>
 
         <button className="button button--gold" onClick={onOpen}>
-          BUKA UNDANGAN
+          OPEN INVITATION
         </button>
       </div>
     </div>
@@ -184,10 +184,9 @@ function Quote() {
         لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً
       </p>
       <p className="quote__translation">
-        “Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan
-        pasangan-pasangan untukmu dari jenismu sendiri agar kamu cenderung dan
-        merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan
-        sayang.”
+        “And among His signs is that He created for you spouses from among
+        yourselves so that you may find tranquility in them; and He has placed
+        between you affection and mercy.”
       </p>
       <div className="quote__source">(QS. Ar-Rum: 21)</div>
     </section>
@@ -229,8 +228,8 @@ function Couple() {
       <h2>We Are Getting Married</h2>
 
       <p className="lead">
-        Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud mengundang
-        Bapak/Ibu/Saudara/i untuk hadir dalam hari bahagia kami.
+        With the blessing and grace of Allah SWT, we joyfully invite you to
+        celebrate our special day with us.
       </p>
 
       <div className="couple__grid">
@@ -283,37 +282,72 @@ function Couple() {
 
 function Countdown() {
   const [now, setNow] = useState(Date.now());
+
   useEffect(() => {
-    const id = setInterval(() => setNow(Date.now()), 1000);
+    const id = setInterval(() => {
+      setNow(Date.now());
+    }, 1000);
+
     return () => clearInterval(id);
   }, []);
+
   const values = useMemo(() => {
     let diff = Math.max(0, new Date(wedding.isoDate).getTime() - now);
+
     const days = Math.floor(diff / 86400000);
+
     diff %= 86400000;
+
     const hours = Math.floor(diff / 3600000);
+
     diff %= 3600000;
+
     const minutes = Math.floor(diff / 60000);
+
     diff %= 60000;
+
     const seconds = Math.floor(diff / 1000);
-    return { days, hours, minutes, seconds };
+
+    return {
+      days,
+      hours,
+      minutes,
+      seconds,
+    };
   }, [now]);
+
+  const labels = {
+    days: "Days",
+    hours: "Hours",
+    minutes: "Minutes",
+    seconds: "Seconds",
+  };
+
   return (
     <section className="countdown reveal">
       <div className="section section--compact">
         <div className="eyebrow">Counting Down To</div>
+
         <h2>Our Special Day</h2>
+
         <div className="countdown__grid">
           {Object.entries(values).map(([label, value]) => (
             <div className="countdown__item" key={label}>
               <strong>{String(value).padStart(2, "0")}</strong>
-              <span>{label}</span>
+
+              <span>{labels[label]}</span>
             </div>
           ))}
         </div>
-        <a className="button button--outline" href="#events">
-          <Icon name="calendar" /> Save The Date
-        </a>
+
+        <button
+          className="button button--outline"
+          type="button"
+          onClick={addToGoogleCalendar}
+        >
+          <Icon name="calendar" />
+          Save The Date
+        </button>
       </div>
     </section>
   );
@@ -339,44 +373,35 @@ function EventCard({ title, event }) {
     </article>
   );
 }
+function addToGoogleCalendar() {
+  const start = "20260912T080000";
+  const end = "20260912T120000";
 
+  const title = "Rifka & Imam — Wedding Day";
+
+  const details = "Akad Nikah & Reception Rifka dan Imam.";
+
+  const location = "Villa Srimanganti, Jakarta Timur";
+
+  const url =
+    "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+    `&text=${encodeURIComponent(title)}` +
+    `&dates=${start}/${end}` +
+    `&details=${encodeURIComponent(details)}` +
+    `&location=${encodeURIComponent(location)}`;
+
+  window.open(url, "_blank");
+}
 function Events() {
   return (
     <section className="section events reveal" id="events">
-      <div className="eyebrow">Save The Date</div>
-      <h2>Wedding Event</h2>
-      <div className="events__grid">
-        <EventCard title="Akad Nikah" event={wedding.akad} />
-        <EventCard title="Resepsi" event={wedding.reception} />
-      </div>
-    </section>
-  );
-}
-
-function ExtraLinks() {
-  return (
-    <section className="section extras reveal">
-      <div className="extras__grid">
-        <a
-          className="extra-card"
-          href={wedding.liveWedding}
-          target="_blank"
-          rel="noreferrer"
-        >
-          <span>◉</span>
-          <strong>Live Wedding</strong>
-          <small>Saksikan secara virtual</small>
-        </a>
-        <a
-          className="extra-card"
-          href={wedding.instagramFilter}
-          target="_blank"
-          rel="noreferrer"
-        >
-          <span>⌁</span>
-          <strong>Instagram Filter</strong>
-          <small>Abadikan momen bahagia</small>
-        </a>
+      <div className="event-card__date">
+        <div className="eyebrow">Save The Date</div>
+        <h2>Wedding Event</h2>
+        <div className="events__grid">
+          <EventCard title="Akad Nikah" event={wedding.akad} />
+          <EventCard title="Reception" event={wedding.reception} />
+        </div>
       </div>
     </section>
   );
@@ -397,18 +422,23 @@ function Story() {
       "Setelah perjalanan panjang, kami memilih untuk melanjutkan kisah ini dalam ikatan pernikahan.",
     ],
   ];
+
   return (
     <section className="section story reveal">
       <div className="eyebrow">Our Journey</div>
+
       <h2>Love Story</h2>
+
       <div className="story__timeline">
         {stories.map(([title, text], i) => (
           <div className="story__item" key={title}>
             <div className="story__line">
               <span>{String(i + 1).padStart(2, "0")}</span>
             </div>
-            <div>
+
+            <div className="story__content">
               <h3>{title}</h3>
+
               <p>{text}</p>
             </div>
           </div>
@@ -417,7 +447,6 @@ function Story() {
     </section>
   );
 }
-
 function Gallery() {
   const [selectedIndex, setSelectedIndex] = useState(null);
 
@@ -580,18 +609,62 @@ function Gift({ onClose }) {
         <div className="bank-list">
           {wedding.banks.map((bank, index) => (
             <div className="bank-card" key={bank.name}>
-              <span className="bank-card__name">{bank.name}</span>
+              <div className="bank-card__top">
+                <span className="bank-card__name">{bank.name}</span>
+
+                <button
+                  className={`bank-card__copy ${
+                    copied === index ? "is-copied" : ""
+                  }`}
+                  onClick={() => copy(bank.number, index)}
+                  aria-label="Salin nomor rekening"
+                  title="Salin nomor rekening"
+                >
+                  {copied === index ? (
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M5 12.5l4 4L19 6.5"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  ) : (
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <rect
+                        x="8"
+                        y="8"
+                        width="11"
+                        height="11"
+                        rx="2"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                      />
+                      <path
+                        d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                      />
+                    </svg>
+                  )}
+                </button>
+              </div>
 
               <strong className="bank-card__number">{bank.number}</strong>
 
               <small className="bank-card__holder">a.n. {bank.holder}</small>
 
-              <button
-                className="button button--gold"
-                onClick={() => copy(bank.number, index)}
-              >
-                {copied === index ? "Nomor Tersalin ✓" : "Salin Nomor Rekening"}
-              </button>
+              <div className="bank-card__footer">
+                <span>Wedding Gift</span>
+
+                {copied === index && (
+                  <span className="bank-card__copied">Tersalin ✓</span>
+                )}
+              </div>
             </div>
           ))}
         </div>
@@ -612,6 +685,35 @@ function RSVP({ guestName, guestId, guestToken }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
+  const [messages, setMessages] = useState([]);
+  const [messagesLoading, setMessagesLoading] = useState(true);
+
+  // =========================
+  // LOAD MESSAGE DARI RSVP
+  // =========================
+  useEffect(() => {
+    const loadMessages = async () => {
+      const { data, error } = await supabase
+        .from("rsvps")
+        .select("id, name, message, created_at")
+        .not("message", "is", null)
+        .neq("message", "")
+        .order("created_at", {
+          ascending: false,
+        });
+
+      if (error) {
+        console.error("RSVP messages error:", error);
+      } else {
+        setMessages(data || []);
+      }
+
+      setMessagesLoading(false);
+    };
+
+    loadMessages();
+  }, []);
+
   const update = (key, value) => {
     setForm((f) => ({
       ...f,
@@ -621,46 +723,75 @@ function RSVP({ guestName, guestId, guestToken }) {
 
   const submit = async (e) => {
     e.preventDefault();
-    if (!guestId) {
+
+    if (!guestId || !guestToken) {
       setError("Link undangan tidak valid.");
       return;
     }
+
+    if (!form.name.trim()) {
+      setError("Nama wajib diisi.");
+      return;
+    }
+
+    if (!form.attendance) {
+      setError("Silakan pilih konfirmasi kehadiran.");
+      return;
+    }
+
     setLoading(true);
     setError("");
     setSent(false);
 
     try {
       // =========================
-      // 1. SIMPAN KE SUPABASE
+      // SIMPAN RSVP KE SUPABASE
       // =========================
       const { data, error: supabaseError } = await supabase.rpc("submit_rsvp", {
         p_token: guestToken,
-        p_name: form.name,
+        p_name: form.name.trim(),
         p_guests: Number(form.guests),
         p_attendance: form.attendance,
-        p_message: form.message || "",
+        p_message: form.message.trim(),
       });
 
       if (supabaseError) {
         throw supabaseError;
       }
+
       console.log("RSVP saved:", data);
+
       // =========================
-      // 2. BUAT PESAN WHATSAPP
+      // UPDATE LIST MESSAGE
+      // =========================
+      if (form.message.trim()) {
+        const { data: latestMessages, error: messagesError } = await supabase
+          .from("rsvps")
+          .select("id, name, message, created_at")
+          .not("message", "is", null)
+          .neq("message", "")
+          .order("created_at", {
+            ascending: false,
+          });
+
+        if (!messagesError) {
+          setMessages(latestMessages || []);
+        }
+      }
+
+      // =========================
+      // PESAN WHATSAPP
       // =========================
       const text = [
         "Halo Rifka & Imam, saya ingin konfirmasi kehadiran.",
-        `Nama: ${form.name}`,
+        `Nama: ${form.name.trim()}`,
         `Jumlah: ${form.guests}`,
         `Konfirmasi: ${form.attendance}`,
-        form.message ? `Pesan: ${form.message}` : "",
+        form.message.trim() ? `Pesan: ${form.message.trim()}` : "",
       ]
         .filter(Boolean)
         .join("\n");
 
-      // =========================
-      // 3. BUKA WHATSAPP
-      // =========================
       window.open(
         `https://wa.me/${wedding.whatsapp}?text=${encodeURIComponent(text)}`,
         "_blank",
@@ -680,62 +811,61 @@ function RSVP({ guestName, guestId, guestToken }) {
     <section className="section rsvp reveal" id="rsvp">
       <div className="eyebrow">Kindly Reply</div>
 
-      <h2>RSVP</h2>
+      <h2>RSVP & Wishes</h2>
 
       <p className="lead">
-        Diharapkan Bapak/Ibu/Saudara/i untuk mengisi konfirmasi kehadiran di
-        bawah ini.
+        Please confirm your attendance and leave a message for us.
       </p>
 
       <form className="form" onSubmit={submit}>
         <label>
-          Nama
+          Name
           <input
             value={form.name}
             onChange={(e) => update("name", e.target.value)}
             required
-            placeholder="Nama lengkap"
+            placeholder="Name"
           />
         </label>
 
         <label>
-          Jumlah Tamu
-          <input
-            type="number"
-            min="1"
-            max="5"
+          Number of Guests
+          <select
             value={form.guests}
             onChange={(e) => update("guests", e.target.value)}
             required
-          />
+          >
+            <option value="1">1 Guest</option>
+            <option value="2">2 Guests</option>
+          </select>
         </label>
 
         <label>
-          Konfirmasi
+          Attendance Confirmation
           <select
             value={form.attendance}
             onChange={(e) => update("attendance", e.target.value)}
             required
           >
-            <option value="">Pilih jawaban</option>
+            <option value="">Select an answer</option>
 
-            <option value="Iya, saya akan datang">Iya, saya akan datang</option>
+            <option value="Iya, saya akan datang">Yes, I Will Attend</option>
 
-            <option value="Saya masih ragu">Saya masih ragu</option>
+            <option value="Saya masih ragu">I’m Still Not Sure</option>
 
             <option value="Maaf, saya tidak bisa datang">
-              Maaf, saya tidak bisa datang
+              Sorry, I Can’t Attend
             </option>
           </select>
         </label>
 
         <label>
-          Pesan / Ucapan
+          Message / Wedding Wishes
           <textarea
             rows="4"
             value={form.message}
             onChange={(e) => update("message", e.target.value)}
-            placeholder="Tulis pesan singkat..."
+            placeholder="Write a short message and your best wishes..."
           />
         </label>
 
@@ -745,37 +875,86 @@ function RSVP({ guestName, guestId, guestToken }) {
           disabled={loading}
         >
           <Icon name="send" />
-
-          {loading ? "Menyimpan..." : "Reservasi via WhatsApp"}
+          {loading ? "Saving..." : "Send RSVP"}
         </button>
 
         {sent && (
           <small className="success">
-            RSVP berhasil disimpan dan WhatsApp telah dibuka. ✓
+            Your RSVP and message were successfully saved ✓
           </small>
         )}
 
         {error && <small className="error">{error}</small>}
       </form>
+
+      {/* =========================
+          MESSAGE / WISHES LIST
+      ========================= */}
+      <div className="wish-list">
+        {messagesLoading && <p className="wish-loading">Loading messages...</p>}
+
+        {!messagesLoading && messages.length === 0 && (
+          <p className="wish-loading">
+            No messages yet. Be the first to leave a prayer.
+          </p>
+        )}
+
+        {messages.map((message) => (
+          <article className="wish" key={message.id}>
+            <strong>{message.name}</strong>
+
+            <p>{message.message}</p>
+
+            <small className="wish-time">{timeAgo(message.created_at)}</small>
+          </article>
+        ))}
+      </div>
     </section>
   );
 }
+function timeAgo(dateString) {
+  const now = new Date();
+  const date = new Date(dateString);
 
+  const seconds = Math.floor((now - date) / 1000);
+
+  if (seconds < 60) {
+    return "Just now";
+  }
+
+  const minutes = Math.floor(seconds / 60);
+
+  if (minutes < 60) {
+    return `${minutes} minute${minutes !== 1 ? "s" : ""} ago`;
+  }
+
+  const hours = Math.floor(minutes / 60);
+
+  if (hours < 24) {
+    return `${hours} hour${hours !== 1 ? "s" : ""} ago`;
+  }
+
+  const days = Math.floor(hours / 24);
+
+  if (days < 30) {
+    return `${days} day${days !== 1 ? "s" : ""} ago`;
+  }
+
+  const months = Math.floor(days / 30);
+
+  if (months < 12) {
+    return `${months} month${months !== 1 ? "s" : ""} ago`;
+  }
+
+  const years = Math.floor(days / 365);
+
+  return `${years} year${years !== 1 ? "s" : ""} ago`;
+}
 function Wishes() {
   const [wishes, setWishes] = useState([]);
-  const [form, setForm] = useState({
-    name: "",
-    message: "",
-  });
-
   const [loading, setLoading] = useState(true);
-  const [sending, setSending] = useState(false);
-  const [sent, setSent] = useState(false);
   const [error, setError] = useState("");
 
-  // =========================
-  // AMBIL UCAPAN DARI SUPABASE
-  // =========================
   useEffect(() => {
     const loadWishes = async () => {
       const { data, error } = await supabase
@@ -798,119 +977,26 @@ function Wishes() {
     loadWishes();
   }, []);
 
-  // =========================
-  // SUBMIT UCAPAN
-  // =========================
-  const submit = async (e) => {
-    e.preventDefault();
-
-    if (!form.name.trim() || !form.message.trim()) {
-      return;
-    }
-
-    setSending(true);
-    setError("");
-    setSent(false);
-
-    try {
-      const { data, error } = await supabase
-        .from("wishes")
-        .insert([
-          {
-            name: form.name.trim(),
-            message: form.message.trim(),
-          },
-        ])
-        .select()
-        .single();
-
-      if (error) {
-        throw error;
-      }
-
-      // Tambahkan ucapan baru langsung ke tampilan
-      setWishes((current) => [data, ...current]);
-
-      // Kosongkan form
-      setForm({
-        name: "",
-        message: "",
-      });
-
-      setSent(true);
-
-      // Hilangkan pesan sukses setelah beberapa detik
-      setTimeout(() => {
-        setSent(false);
-      }, 3000);
-    } catch (err) {
-      console.error("Submit wish error:", err);
-
-      setError("Maaf, ucapan belum berhasil dikirim. Silakan coba lagi.");
-    } finally {
-      setSending(false);
-    }
-  };
-
   return (
     <section className="section wishes reveal">
-      <div className="eyebrow">Wedding Wish</div>
+      <div className="eyebrow">Wedding Wishes</div>
 
-      <h2>Doa & Ucapan</h2>
+      <h2>Messages & Wishes</h2>
 
-      <form className="form form--wish" onSubmit={submit}>
-        <input
-          placeholder="Nama"
-          value={form.name}
-          onChange={(e) =>
-            setForm({
-              ...form,
-              name: e.target.value,
-            })
-          }
-          required
-        />
-
-        <textarea
-          rows="3"
-          placeholder="Tuliskan doa & ucapan terbaik..."
-          value={form.message}
-          onChange={(e) =>
-            setForm({
-              ...form,
-              message: e.target.value,
-            })
-          }
-          required
-        />
-
-        <button
-          className="button button--gold"
-          type="submit"
-          disabled={sending}
-        >
-          {sending ? "Mengirim..." : "Kirim Ucapan"}
-        </button>
-
-        {sent && (
-          <small className="success">
-            Ucapan berhasil dikirim. Terima kasih! ✓
-          </small>
-        )}
-
-        {error && <small className="error">{error}</small>}
-      </form>
+      <p className="lead">Thank you for your prayers and warm wishes for us.</p>
 
       {/* =========================
           DAFTAR UCAPAN
       ========================= */}
 
       <div className="wish-list">
-        {loading && <p className="wish-loading">Memuat ucapan...</p>}
+        {loading && <p className="wish-loading">Loading messages...</p>}
 
-        {!loading && wishes.length === 0 && (
+        {!loading && error && <p className="error">{error}</p>}
+
+        {!loading && !error && wishes.length === 0 && (
           <p className="wish-loading">
-            Belum ada ucapan. Jadilah yang pertama memberikan doa.
+            No messages yet. Be the first to leave a prayer.
           </p>
         )}
 
@@ -919,6 +1005,8 @@ function Wishes() {
             <strong>{wish.name}</strong>
 
             <p>{wish.message}</p>
+
+            <small className="wish-time">{timeAgo(wish.created_at)}</small>
           </article>
         ))}
       </div>
@@ -977,9 +1065,8 @@ function Closing() {
           moment with us and share your prayers and blessings.
         </p>
 
-        <div className="closing__names">
-          Rifka <span>&</span> Imam
-        </div>
+        <div className="">With Love,</div>
+        <div className="">Rifka & Imam</div>
 
         <small>12 • 09 • 2026</small>
       </div>
@@ -988,18 +1075,53 @@ function Closing() {
 }
 
 function BottomNav({ musicOn, onMusic }) {
+  const [active, setActive] = useState("home");
+
+  useEffect(() => {
+    const sections = document.querySelectorAll("section[id]");
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+
+        if (visible.length > 0) {
+          setActive(visible[0].target.id);
+        }
+      },
+      {
+        rootMargin: "-35% 0px -55% 0px",
+        threshold: [0.1, 0.25, 0.5],
+      },
+    );
+
+    sections.forEach((section) => observer.observe(section));
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <nav className="bottom-nav">
-      <a href="#home">Home</a>
-      <a href="#events">Event</a>
-      <a href="#rsvp">RSVP</a>
-      <button onClick={onMusic}>
-        <Icon name="volume" /> {musicOn ? "On" : "Off"}
+      <a href="#home" className={active === "home" ? "active" : ""}>
+        Home
+      </a>
+
+      <a href="#events" className={active === "events" ? "active" : ""}>
+        Event
+      </a>
+
+      <a href="#rsvp" className={active === "rsvp" ? "active" : ""}>
+        RSVP
+      </a>
+
+      <button type="button" onClick={onMusic}>
+        <Icon name="volume" />
+        <span>{musicOn ? "On" : "Off"}</span>
       </button>
     </nav>
   );
 }
-
 export default function App() {
   const params = new URLSearchParams(window.location.search);
   const guestToken = params.get("guest");
@@ -1026,7 +1148,7 @@ export default function App() {
         .from("guests")
         .select("id, name")
         .eq("token", guestToken)
-        .single();
+        .maybeSingle();
 
       if (error) {
         console.error("Guest error:", error);
@@ -1038,12 +1160,14 @@ export default function App() {
       }
 
       if (!data) {
-        console.error("Guest tidak ditemukan:", guestToken);
+        console.error("Guest not found:", guestToken);
 
         setGuestInvalid(true);
         setGuestLoading(false);
         return;
       }
+
+      console.log("Guest found:", data);
 
       setGuest(data.name);
       setGuestId(data.id);
@@ -1151,28 +1275,33 @@ export default function App() {
             <Couple />
             <Countdown />
             <Events />
-            <ExtraLinks />
             <Story />
             <Gallery />
             <section className="gift-banner reveal">
               <div className="gift-banner__inner">
                 <div>
                   <div className="eyebrow">Wedding Gift</div>
-                  <h2>Tanda Kasih</h2>
+
+                  <h2>With Love</h2>
+
                   <p>
-                    Doa dan kehadiran Anda adalah hadiah terindah bagi kami.
+                    Your presence, prayers, and blessings are the greatest gifts
+                    we could ever ask for.
                   </p>
                 </div>
+
                 <button
-                  className="button button--gold"
+                  className="button"
+                  type="button"
                   onClick={() => setGiftOpen(true)}
                 >
-                  <Icon name="gift" /> Klik di sini
+                  <Icon name="gift" />
+                  Wedding Gift
                 </button>
               </div>
             </section>
             <RSVP guestName={guest} guestId={guestId} guestToken={guestToken} />
-            <Wishes />
+            {/* <Wishes /> */}
             <Closing />
           </main>
 

@@ -35,14 +35,14 @@ p { line-height: 1.9; }
 .button--small { background: var(--green); color: #fff; padding: 12px 18px; }
 .text-link { color: var(--gold); text-decoration: none; font-size: 10px; text-transform: uppercase; letter-spacing: 2px; }
 
-.opening { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; color: #fff; text-align: center; overflow: hidden; }
+/* .opening { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; color: #fff; text-align: center; overflow: hidden; }
 .opening__backdrop, .hero__image, .closing__image { position: absolute; inset: 0; background-image: linear-gradient(180deg, rgba(25,45,38,.28), rgba(25,45,38,.7)), url("/images/cover.jpg"); background-position: center; background-size: cover; }
 .opening__content { position: relative; z-index: 2; padding: 25px; animation: fadeUp 1.1s ease both; }
 .opening h1 { font-size: clamp(70px, 14vw, 130px); line-height: .7; margin: 35px 0; }
 .opening h1 span, .closing__names span { display: block; font-size: .42em; color: var(--gold-light); margin: 15px 0; }
 .opening__date { letter-spacing: 5px; font-size: 12px; }
 .opening__guest { margin: 65px 0 28px; line-height: 2; font-size: 12px; }
-.opening__guest strong { font-weight: 500; color: #fff; }
+.opening__guest strong { font-weight: 500; color: #fff; } */
 
 .hero { min-height: 100svh; position: relative; display: grid; place-items: end center; overflow: hidden; color: #fff; text-align: center; }
 .hero__content { position: relative; z-index: 2; padding: 100px 25px 80px; animation: fadeUp 1s ease both; }
@@ -67,22 +67,6 @@ p { line-height: 1.9; }
 .person p { font-size: 12px; color: #68736d; }
 .couple__amp { font: 60px "Cormorant Garamond", serif; color: var(--gold); }
 
-.countdown { background: var(--green); color: #fff; }
-.countdown h2 { color: #fff; }
-.countdown__grid { display: grid; grid-template-columns: repeat(4,1fr); max-width: 650px; margin: 45px auto 0; }
-.countdown__item { border-right: 1px solid rgba(255,255,255,.15); padding: 5px; }
-.countdown__item:last-child { border: 0; }
-.countdown__item strong { display: block; font: 55px "Cormorant Garamond", serif; color: var(--gold-light); }
-.countdown__item span { text-transform: uppercase; letter-spacing: 2px; font-size: 8px; color: #d9dfdb; }
-
-.events { background: var(--cream); }
-.events__grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 22px; margin-top: 45px; }
-.event-card { background: var(--ivory); border: 1px solid var(--line); padding: 50px 28px; }
-.event-card__icon { color: var(--gold); margin-bottom: 18px; }
-.event-card h3 { font-size: 26px; margin: 15px 0 5px; }
-.event-card__time { color: var(--gold); font-size: 12px; }
-.event-card__place { font-family: "Cormorant Garamond", serif; font-size: 25px; margin-top: 25px; }
-.event-card p { font-size: 11px; color: #6c756f; }
 
 .extras { padding-top: 40px; padding-bottom: 40px; }
 .extras__grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 18px; }
@@ -109,11 +93,6 @@ p { line-height: 1.9; }
 .gallery__item--1 { grid-row: span 2; aspect-ratio: auto; }
 .gallery__placeholder { position: absolute; inset: 0; display: grid; place-items: center; color: #958c7d; font: 20px "Cormorant Garamond", serif; z-index: 0; }
 .gallery__item img { position: relative; z-index: 1; }
-
-.gift-banner { background: var(--green); color: #fff; }
-.gift-banner__inner { width: min(100%, 900px); margin: auto; padding: 85px 28px; display: flex; align-items: center; justify-content: space-between; gap: 30px; }
-.gift-banner h2 { margin-bottom: 10px; }
-.gift-banner p { font-size: 12px; opacity: .75; }
 
 .rsvp { background: var(--ivory); }
 .form { width: min(100%, 560px); margin: 40px auto 0; text-align: left; display: grid; gap: 18px; }
@@ -826,22 +805,41 @@ closing
 .closing__content {
   position: relative;
   z-index: 2;
-}/* =========================================
-wish
+}
+/* =========================================
+   APPLE / iOS STYLE - WISH LIST
 ========================================= */
+
 .wish-list {
-  max-height: 450px;
+  max-height: 320px;
   overflow-y: auto;
 
   display: flex;
   flex-direction: column;
-  gap: 14px;
 
-  margin-top: 32px;
-  padding: 4px 12px 4px 4px;
+  margin-top: 28px;
+  padding: 6px;
+
+  background: rgba(255, 255, 255, 0.72);
+
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 24px;
+
+  box-shadow:
+    0 8px 30px rgba(0, 0, 0, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
 }
+
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
 .wish-list::-webkit-scrollbar {
-  width: 5px;
+  width: 4px;
 }
 
 .wish-list::-webkit-scrollbar-track {
@@ -849,12 +847,91 @@ wish
 }
 
 .wish-list::-webkit-scrollbar-thumb {
-  background: rgba(160, 130, 80, 0.45);
+  background: rgba(120, 120, 120, 0.22);
   border-radius: 999px;
 }
 
-.wish-list::-webkit-scrollbar-thumb:hover {
-  background: rgba(160, 130, 80, 0.7);
+
+/* =========================================
+   INDIVIDUAL WISH
+========================================= */
+
+.wish {
+  margin: 0;
+  padding: 14px 16px;
+
+  background: transparent;
+
+  border-radius: 18px;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+
+/* Hover */
+
+.wish:hover {
+  background: rgba(255, 255, 255, 0.55);
+}
+
+
+/* =========================================
+   NAME
+========================================= */
+
+.wish strong {
+  display: block;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  letter-spacing: -0.01em;
+
+  color: #2c2c2c;
+}
+
+
+/* =========================================
+   MESSAGE
+========================================= */
+
+.wish p {
+  margin: 6px 0 4px;
+
+  font-size: 13.5px;
+  line-height: 1.55;
+
+  color: #555;
+
+  letter-spacing: -0.01em;
+}
+
+
+/* =========================================
+   TIME
+========================================= */
+
+.wish-time {
+  display: block;
+
+  margin-top: 5px;
+
+  font-size: 11px;
+
+  color: #999;
+
+  letter-spacing: -0.01em;
+}
+
+
+/* =========================================
+   DIVIDER
+========================================= */
+
+.wish + .wish {
+  border-top: 1px solid rgba(0, 0, 0, 0.055);
 }
 /* =========================
    GALLERY CLICKABLE
@@ -880,11 +957,210 @@ wish
 }
 
 
-/* =========================
-   GALLERY MODAL
-========================= */
+/* =========================================
+   RSVP — APPLE / iOS STYLE
+========================================= */
 
-.gallery-modal {
+.rsvp .form {
+  max-width: 520px;
+  margin: 28px auto 0;
+
+  padding: 22px;
+
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+
+  border-radius: 26px;
+
+  box-shadow:
+    0 10px 35px rgba(0, 0, 0, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+/* Label */
+
+.rsvp .form label {
+  display: block;
+
+  margin-bottom: 18px;
+
+  font-size: 13px;
+  font-weight: 500;
+
+  color: #555;
+
+  letter-spacing: -0.01em;
+}
+
+/* Input & Select */
+
+.rsvp .form input,
+.rsvp .form select,
+.rsvp .form textarea {
+  width: 100%;
+  box-sizing: border-box;
+
+  margin-top: 7px;
+
+  padding: 13px 15px;
+
+  border: 1px solid rgba(0, 0, 0, 0.08);
+
+  border-radius: 16px;
+
+  background: rgba(248, 248, 248, 0.85);
+
+  color: #2c2c2c;
+
+  font-family: inherit;
+  font-size: 14px;
+
+  outline: none;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+/* Placeholder */
+
+.rsvp .form input::placeholder,
+.rsvp .form textarea::placeholder {
+  color: #aaa;
+}
+
+/* Focus — Apple style */
+
+.rsvp .form input:focus,
+.rsvp .form select:focus,
+.rsvp .form textarea:focus {
+  background: #fff;
+
+  border-color: rgba(160, 130, 80, 0.45);
+
+  box-shadow:
+    0 0 0 3px rgba(160, 130, 80, 0.10);
+}
+
+/* Textarea */
+
+.rsvp .form textarea {
+  min-height: 100px;
+
+  resize: vertical;
+
+  line-height: 1.5;
+}
+
+/* =========================================
+   BUTTON
+========================================= */
+
+.rsvp .button--gold {
+  width: 100%;
+
+  margin-top: 4px;
+
+  padding: 13px 18px;
+
+  border: none;
+  border-radius: 16px;
+
+  background: #2c2c2c;
+
+  color: #fff;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+
+  letter-spacing: -0.01em;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 5px 15px rgba(0, 0, 0, 0.12);
+
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    opacity 0.15s ease;
+}
+
+.rsvp .button--gold:hover {
+  transform: translateY(-1px);
+
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.14);
+}
+
+.rsvp .button--gold:active {
+  transform: scale(0.98);
+}
+
+.rsvp .button--gold:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   MESSAGE
+========================================= */
+
+.rsvp .success,
+.rsvp .error {
+  display: block;
+
+  margin-top: 12px;
+
+  text-align: center;
+
+  font-size: 12px;
+}
+
+.rsvp .success {
+  color: #687a5b;
+}
+
+.rsvp .error {
+  color: #a05c5c;
+}
+/* =========================================
+   bank card
+========================================= */
+.bank-card {
+  padding: 18px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.bank-card__number {
+  display: block;
+  margin: 10px 0 4px;
+  font-size: 18px;
+  letter-spacing: 0.04em;
+}
+
+.bank-card__holder {
+  color: #888;
+}
+
+.bank-card .button {
+  width: 100%;
+  margin-top: 14px;
+  border-radius: 14px;
+}
+
+/* =========================================
+   APPLE / iOS STYLE — WEDDING GIFT MODAL
+========================================= */
+
+.modal-backdrop {
   position: fixed;
   inset: 0;
   z-index: 9999;
@@ -893,16 +1169,956 @@ wish
   align-items: center;
   justify-content: center;
 
-  background: rgba(15, 15, 15, 0.92);
+  padding: 20px;
 
-  padding: 30px;
+  background: rgba(0, 0, 0, 0.28);
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  animation: giftBackdropIn 0.25s ease;
 }
 
+
+/* =========================================
+   MODAL
+========================================= */
+
+.modal {
+  position: relative;
+
+  width: min(100%, 430px);
+  max-height: 88vh;
+
+  overflow-y: auto;
+
+  padding: 30px 24px 24px;
+
+  background: rgba(255, 255, 255, 0.88);
+
+  border: 1px solid rgba(255, 255, 255, 0.95);
+
+  border-radius: 28px;
+
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+
+  animation: giftModalIn 0.3s ease;
+}
+
+
+/* Modal scrollbar */
+
+.modal::-webkit-scrollbar {
+  width: 4px;
+}
+
+.modal::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.modal::-webkit-scrollbar-thumb {
+  background: rgba(120, 120, 120, 0.22);
+  border-radius: 999px;
+}
+
+
+/* =========================================
+   CLOSE BUTTON
+========================================= */
+
+.modal__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+
+  width: 34px;
+  height: 34px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+
+  border: none;
+  border-radius: 50%;
+
+  background: rgba(0, 0, 0, 0.06);
+
+  color: #555;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.modal__close:hover {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.modal__close:active {
+  transform: scale(0.92);
+}
+
+
+/* =========================================
+   ORNAMENT
+========================================= */
+
+.modal .ornament {
+  margin-bottom: 8px;
+
+  font-size: 18px;
+
+  color: rgba(160, 130, 80, 0.7);
+
+  text-align: center;
+}
+
+
+/* =========================================
+   TITLE
+========================================= */
+
+.modal .eyebrow {
+  text-align: center;
+}
+
+.modal h2 {
+  margin: 6px 0 10px;
+
+  text-align: center;
+
+  font-size: 28px;
+  font-weight: 500;
+
+  letter-spacing: -0.03em;
+
+  color: #2c2c2c;
+}
+
+.modal > p {
+  max-width: 340px;
+
+  margin: 0 auto 22px;
+
+  text-align: center;
+
+  font-size: 13px;
+  line-height: 1.6;
+
+  color: #777;
+}
+
+
+/* =========================================
+   BANK LIST
+========================================= */
+/* =========================================
+   BANK CARD — HORIZONTAL BANK CARD
+========================================= */
+
+.bank-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bank-card {
+  position: relative;
+
+  width: 100%;
+  box-sizing: border-box;
+
+  aspect-ratio: 1.7 / 1;
+
+  padding: 20px;
+
+  overflow: hidden;
+
+  border-radius: 24px;
+
+  background:
+    linear-gradient(
+      145deg,
+      #ffffff 0%,
+      #f8f6f0 100%
+    );
+
+  border: 1px solid rgba(160, 130, 80, 0.12);
+
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.055),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.bank-card:hover {
+  transform: translateY(-1px);
+
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+
+/* =========================================
+   TOP
+========================================= */
+
+.bank-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.bank-card__name {
+  font-size: 13px;
+  font-weight: 600;
+
+  color: #3a3a3a;
+}
+
+
+/* =========================================
+   COPY BUTTON
+========================================= */
+
+.bank-card__copy {
+  width: 32px;
+  height: 32px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+
+  border: 1px solid rgba(0, 0, 0, 0.06);
+
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.75);
+
+  color: #555;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.04);
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.bank-card__copy:hover {
+  background: #fff;
+}
+
+.bank-card__copy:active {
+  transform: scale(0.9);
+}
+
+.bank-card__copy.is-copied {
+  background: #2c2c2c;
+  color: #fff;
+}
+
+.bank-card__copy svg {
+  width: 14px;
+  height: 14px;
+}
+
+
+/* =========================================
+   ACCOUNT NUMBER
+========================================= */
+
+.bank-card__number {
+  display: block;
+
+  margin-top: auto;
+  margin-bottom: 4px;
+
+  font-size: 20px;
+  font-weight: 600;
+
+  letter-spacing: 0.07em;
+
+  color: #242424;
+}
+
+
+/* =========================================
+   HOLDER
+========================================= */
+
+.bank-card__holder {
+  display: block;
+
+  font-size: 11px;
+
+  color: #888;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.bank-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-top: 12px;
+  padding-top: 8px;
+
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+
+  font-size: 9px;
+
+  color: #aaa;
+
+  letter-spacing: 0.03em;
+}
+
+.bank-card__copied {
+  color: #687a5b;
+  font-weight: 600;
+}
+/* =========================================
+   WEDDING GIFT — APPLE / iOS STYLE
+========================================= */
+
+.gift-banner {
+  position: relative;
+
+  margin: 20px 0;
+
+  padding: 20px 0;
+
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at 85% 15%,
+      rgba(255, 255, 255, 0.08),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 10% 90%,
+      rgba(255, 255, 255, 0.05),
+      transparent 30%
+    ),
+    var(--green);
+
+  color: #fff;
+}
+
+
+/* =========================================
+   INNER CARD
+========================================= */
+
+.gift-banner__inner {
+  position: relative;
+
+  max-width: 760px;
+
+  margin: 0 auto;
+
+  padding: 34px 28px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 28px;
+
+  background: rgba(255, 255, 255, 0.06);
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+
+  border-radius: 28px;
+
+  box-shadow:
+    0 15px 40px rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+  backdrop-filter: blur(18px);
+
+  -webkit-backdrop-filter: blur(18px);
+
+  overflow: hidden;
+}
+
+
+/* =========================================
+   SUBTLE INNER BORDER
+========================================= */
+
+.gift-banner__inner::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 10px;
+
+  border: 1px solid rgba(255, 255, 255, 0.06);
+
+  border-radius: 20px;
+
+  pointer-events: none;
+}
+
+
+/* =========================================
+   TEXT
+========================================= */
+
+.gift-banner__inner > div {
+  position: relative;
+
+  z-index: 1;
+
+  min-width: 0;
+}
+
+.gift-banner .eyebrow {
+  margin-bottom: 6px;
+
+  font-size: 10px;
+
+  letter-spacing: 0.12em;
+
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.gift-banner h2 {
+  margin: 0 0 7px;
+
+  font-size: 25px;
+
+  font-weight: 500;
+
+  letter-spacing: -0.035em;
+
+  color: #fff;
+}
+
+.gift-banner p {
+  max-width: 460px;
+
+  margin: 0;
+
+  font-size: 12px;
+
+  line-height: 1.6;
+
+  color: rgba(255, 255, 255, 0.68);
+}
+
+
+/* =========================================
+   BUTTON
+========================================= */
+
+.gift-banner .button {
+  position: relative;
+
+  z-index: 2;
+
+  flex-shrink: 0;
+
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 7px;
+
+  padding: 10px 17px;
+
+  border: 1px solid rgba(255, 255, 255, 0.14);
+
+  border-radius: 999px;
+
+  background: rgba(255, 255, 255, 0.10);
+
+  color: #fff;
+
+  font-family: inherit;
+
+  font-size: 11px;
+
+  font-weight: 500;
+
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.08);
+
+  backdrop-filter: blur(10px);
+
+  -webkit-backdrop-filter: blur(10px);
+
+  transition:
+    background 0.2s ease,
+    transform 0.15s ease,
+    box-shadow 0.2s ease;
+}
+
+.gift-banner .button:hover {
+  background: rgba(255, 255, 255, 0.18);
+
+  transform: translateY(-1px);
+
+  box-shadow:
+    0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.gift-banner .button:active {
+  transform: scale(0.96);
+}
+
+
+/* =========================================
+   ORNAMENT
+========================================= */
+
+.gift-banner__ornament {
+  position: absolute;
+
+  z-index: 0;
+
+  color: rgba(255, 255, 255, 0.055);
+
+  font-family: serif;
+
+  font-size: 90px;
+
+  line-height: 1;
+
+  pointer-events: none;
+}
+
+.gift-banner__ornament--left {
+  left: -10px;
+
+  top: 50%;
+
+  transform:
+    translateY(-50%)
+    rotate(-20deg);
+}
+
+.gift-banner__ornament--right {
+  right: -10px;
+
+  top: 50%;
+
+  transform:
+    translateY(-50%)
+    rotate(20deg);
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+  .gift-banner {
+    margin: 14px 0;
+
+    padding: 14px 0;
+  }
+
+  .gift-banner__inner {
+    flex-direction: column;
+
+    align-items: center;
+
+    text-align: center;
+
+    padding: 30px 22px;
+
+    gap: 18px;
+
+    border-radius: 24px;
+  }
+
+  .gift-banner__inner::before {
+    inset: 8px;
+
+    border-radius: 18px;
+  }
+
+  .gift-banner h2 {
+    font-size: 23px;
+  }
+
+  .gift-banner p {
+    max-width: 330px;
+
+    font-size: 12px;
+
+    line-height: 1.65;
+  }
+
+  .gift-banner .button {
+    padding: 10px 17px;
+  }
+
+  .gift-banner__ornament {
+    font-size: 60px;
+  }
+
+  .gift-banner__ornament--left {
+    left: -15px;
+  }
+
+  .gift-banner__ornament--right {
+    right: -15px;
+  }
+}
+/* =========================================
+   EVENTS — APPLE / iOS STYLE
+========================================= */
+
+.events__grid {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 14px;
+
+  max-width: 760px;
+
+  margin: 28px auto 0;
+}
+
+
+/* =========================================
+   EVENT CARD
+========================================= */
+
+.event-card {
+  position: relative;
+
+  padding: 24px 22px;
+
+  overflow: hidden;
+
+  border-radius: 26px;
+
+  background: rgba(255, 255, 255, 0.72);
+
+  border: 1px solid rgba(255, 255, 255, 0.9);
+
+  box-shadow:
+    0 8px 30px rgba(0, 0, 0, 0.055),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.event-card:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 12px 35px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+.event-card h3 {
+  margin: 0 0 18px;
+
+  font-size: 18px;
+  font-weight: 500;
+
+  letter-spacing: -0.025em;
+
+  color: #2c2c2c;
+}
+.event-card__date {
+  margin-bottom: 5px;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  color: #3a3a3a;
+
+  letter-spacing: -0.01em;
+}
+
+.event-card__time {
+  font-size: 12px;
+
+  color: #888;
+}
+.event-card__location {
+  margin-top: 18px;
+  padding-top: 16px;
+
+  border-top: 1px solid rgba(0, 0, 0, 0.055);
+
+  font-size: 12px;
+  line-height: 1.55;
+
+  color: #777;
+}
+@media (max-width: 600px) {
+  .events__grid {
+    grid-template-columns: 1fr;
+
+    gap: 12px;
+
+    margin-top: 24px;
+  }
+
+  .event-card {
+    padding: 22px 20px;
+
+    border-radius: 24px;
+  }
+}
+.event-card .button {
+  border-radius: 999px;
+
+  padding: 9px 16px;
+
+  border: 1px solid rgba(0, 0, 0, 0.07);
+
+  background: rgba(255, 255, 255, 0.72);
+
+  color: #444;
+
+  font-size: 12px;
+  font-weight: 500;
+
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.04);
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  transition:
+    background 0.2s ease,
+    transform 0.15s ease,
+    box-shadow 0.2s ease;
+}
+
+.event-card .button:hover {
+  background: rgba(255, 255, 255, 0.95);
+
+  transform: translateY(-1px);
+
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.07);
+}
+
+.event-card .button:active {
+  transform: scale(0.96);
+}
+.event-card .button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  border-radius: 999px;
+
+  padding: 9px 15px;
+
+  background: rgba(44, 44, 44, 0.06);
+
+  border: 1px solid rgba(0, 0, 0, 0.05);
+
+  color: #444;
+}
+
+/* =========================================
+   GALLERY — APPLE / iOS PHOTOS STYLE
+========================================= */
+
+.gallery__grid {
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 8px;
+
+  margin-top: 28px;
+}
+
+
+/* =========================================
+   PHOTO ITEM
+========================================= */
+
+.gallery__item {
+  position: relative;
+
+  display: block;
+
+  width: 100%;
+
+  aspect-ratio: 1 / 1;
+
+  padding: 0;
+
+  overflow: hidden;
+
+  border: none;
+
+  border-radius: 20px;
+
+  background: #f3f2ef;
+
+  cursor: pointer;
+
+  -webkit-tap-highlight-color: transparent;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.gallery__item:hover {
+  transform: scale(1.015);
+
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.08);
+}
+
+.gallery__item:active {
+  transform: scale(0.97);
+}
+
+
+/* =========================================
+   IMAGE
+========================================= */
+
+.gallery__item img {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  object-fit: cover;
+
+  transition:
+    transform 0.45s ease;
+}
+
+.gallery__item:hover img {
+  transform: scale(1.04);
+}
+
+
+/* =========================================
+   PLACEHOLDER
+========================================= */
+
+.gallery__placeholder {
+  position: absolute;
+
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 11px;
+
+  color: #999;
+
+  background: #f4f3f0;
+}
+
+
+/* =========================================
+   OPTIONAL MASONRY FEEL
+========================================= */
+
+.gallery__item--1 {
+  grid-row: span 2;
+
+  aspect-ratio: auto;
+
+  min-height: 100%;
+}
+
+.gallery__item--4 {
+  /* tetap normal */
+}
+/* =========================================
+   GALLERY MODAL — APPLE PHOTOS STYLE
+========================================= */
+
+.gallery-modal {
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 24px;
+
+  background: rgba(20, 20, 20, 0.82);
+
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+
+  animation: galleryFadeIn 0.2s ease;
+}
+
+@keyframes galleryFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
 .gallery-modal__content {
   position: relative;
 
-  max-width: min(900px, 85vw);
-  max-height: 90vh;
+  max-width: min(900px, 82vw);
+  max-height: 86vh;
 
   display: flex;
   align-items: center;
@@ -913,141 +2129,1282 @@ wish
   display: block;
 
   max-width: 100%;
-  max-height: 85vh;
-
-  width: auto;
-  height: auto;
+  max-height: 82vh;
 
   object-fit: contain;
 
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+  border-radius: 20px;
+
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.35);
 }
-
-
-/* CLOSE */
-
-.gallery-modal__close {
+.gallery-modal__counter {
   position: absolute;
 
-  top: 20px;
-  right: 25px;
+  left: 50%;
+  bottom: -32px;
 
-  width: 45px;
-  height: 45px;
+  transform: translateX(-50%);
 
-  border: none;
-  background: transparent;
+  padding: 6px 11px;
 
-  color: white;
+  border-radius: 999px;
 
-  font-size: 38px;
-  line-height: 1;
+  background: rgba(255, 255, 255, 0.12);
 
-  cursor: pointer;
+  color: rgba(255, 255, 255, 0.8);
 
-  z-index: 2;
+  font-size: 11px;
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
+/* =========================================
+   MODAL BUTTONS
+========================================= */
 
-
-/* PREVIOUS / NEXT */
-
+.gallery-modal__close,
 .gallery-modal__prev,
 .gallery-modal__next {
   position: absolute;
 
-  top: 50%;
-  transform: translateY(-50%);
+  z-index: 2;
 
-  width: 48px;
-  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-  border: 1px solid rgba(255, 255, 255, 0.5);
+  width: 42px;
+  height: 42px;
+
+  padding: 0;
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+
   border-radius: 50%;
 
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.12);
 
   color: white;
 
-  font-size: 38px;
-  line-height: 1;
+  font-family: inherit;
 
   cursor: pointer;
 
-  z-index: 2;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 
   transition:
-    background 0.25s ease,
-    transform 0.25s ease;
+    background 0.2s ease,
+    transform 0.15s ease;
 }
 
+.gallery-modal__close:hover,
 .gallery-modal__prev:hover,
 .gallery-modal__next:hover {
-  background: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.2);
 }
 
+.gallery-modal__close:active,
+.gallery-modal__prev:active,
+.gallery-modal__next:active {
+  transform: scale(0.9);
+}
+.gallery-modal__close {
+  top: 24px;
+  right: 24px;
+
+  font-size: 25px;
+
+  font-weight: 300;
+}
 .gallery-modal__prev {
-  left: 25px;
-}
+  left: 24px;
 
+  font-size: 34px;
+
+  font-weight: 300;
+}
 .gallery-modal__next {
-  right: 25px;
+  right: 24px;
+
+  font-size: 34px;
+
+  font-weight: 300;
 }
+@media (max-width: 600px) {
+
+  .gallery__grid {
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 6px;
+
+    margin-top: 24px;
+  }
+
+  .gallery__item {
+    border-radius: 16px;
+  }
+
+  .gallery__item--1 {
+    grid-row: span 2;
+  }
 
 
-/* COUNTER */
+  /* Modal */
 
-.gallery-modal__counter {
-  position: absolute;
-
-  bottom: -35px;
-  left: 50%;
-
-  transform: translateX(-50%);
-
-  color: rgba(255, 255, 255, 0.8);
-
-  font-size: 13px;
-  letter-spacing: 2px;
-}
-
-
-/* =========================
-   MOBILE
-========================= */
-
-@media (max-width: 768px) {
   .gallery-modal {
-    padding: 20px;
+    padding: 14px;
   }
 
   .gallery-modal__content {
-    max-width: 92vw;
+    max-width: 94vw;
     max-height: 82vh;
   }
 
   .gallery-modal__content img {
-    max-width: 92vw;
     max-height: 78vh;
+
+    border-radius: 16px;
   }
 
+
+  .gallery-modal__close,
   .gallery-modal__prev,
   .gallery-modal__next {
-    width: 40px;
-    height: 40px;
-
-    font-size: 30px;
-  }
-
-  .gallery-modal__prev {
-    left: 8px;
-  }
-
-  .gallery-modal__next {
-    right: 8px;
+    width: 38px;
+    height: 38px;
   }
 
   .gallery-modal__close {
-    top: 12px;
+    top: 16px;
+    right: 16px;
+  }
+
+  .gallery-modal__prev {
+    left: 12px;
+  }
+
+  .gallery-modal__next {
     right: 12px;
   }
+}
+/* =========================================
+   GALLERY — APPLE PHOTOS / EDITORIAL
+========================================= */
+
+.gallery__grid {
+  display: grid;
+
+  grid-template-columns: 1.4fr 0.8fr 0.8fr;
+
+  grid-template-rows: 180px 180px;
+
+  gap: 8px;
+
+  margin-top: 28px;
+}
+
+
+/* =========================================
+   BASE PHOTO
+========================================= */
+
+.gallery__item {
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+
+  padding: 0;
+
+  overflow: hidden;
+
+  border: none;
+
+  border-radius: 20px;
+
+  background: #f2f1ee;
+
+  cursor: pointer;
+
+  -webkit-tap-highlight-color: transparent;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.gallery__item:hover {
+  transform: scale(1.01);
+
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.gallery__item:active {
+  transform: scale(0.98);
+}
+
+
+/* =========================================
+   IMAGE
+========================================= */
+
+.gallery__item img {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  object-fit: cover;
+
+  transition: transform 0.45s ease;
+}
+
+.gallery__item:hover img {
+  transform: scale(1.04);
+}
+
+
+/* =========================================
+   PHOTO 1 — MAIN
+========================================= */
+
+.gallery__item--1 {
+  grid-column: 1;
+  grid-row: 1 / 3;
+
+  border-radius: 26px;
+}
+
+
+/* =========================================
+   PHOTO 2
+========================================= */
+
+.gallery__item--2 {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+
+/* =========================================
+   PHOTO 3
+========================================= */
+
+.gallery__item--3 {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+
+/* =========================================
+   PHOTO 4
+========================================= */
+
+.gallery__item--4 {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+
+/* =========================================
+   PHOTO 5
+========================================= */
+
+.gallery__item--5 {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+
+/* =========================================
+   PLACEHOLDER
+========================================= */
+
+.gallery__placeholder {
+  position: absolute;
+
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #f3f2ef;
+
+  color: #999;
+
+  font-size: 11px;
+}
+@media (max-width: 600px) {
+
+  .gallery__grid {
+    grid-template-columns: 1.25fr 0.75fr;
+
+    grid-template-rows: 150px 150px 150px;
+
+    gap: 6px;
+
+    margin-top: 24px;
+  }
+
+  .gallery__item {
+    border-radius: 17px;
+  }
+
+  .gallery__item--1 {
+    grid-column: 1;
+    grid-row: 1 / 3;
+
+    border-radius: 21px;
+  }
+
+  .gallery__item--2 {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .gallery__item--3 {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .gallery__item--4 {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .gallery__item--5 {
+    grid-column: 2;
+    grid-row: 3;
+  }
+}
+
+/* =========================================
+   COUNTDOWN — APPLE / iOS STYLE
+========================================= */
+
+.countdown {
+  padding: 20px 0;
+}
+
+.countdown .section--compact {
+  max-width: 760px;
+
+  margin: 0 auto;
+
+  padding: 34px 28px;
+
+  text-align: center;
+
+  background: rgba(255, 255, 255, 0.68);
+
+  border: 1px solid rgba(255, 255, 255, 0.88);
+
+  border-radius: 28px;
+
+  box-shadow:
+    0 10px 35px rgba(0, 0, 0, 0.055),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+
+/* =========================================
+   TITLE
+========================================= */
+
+.countdown .eyebrow {
+  margin-bottom: 6px;
+
+  font-size: 10px;
+
+  letter-spacing: 0.12em;
+
+  color: rgba(160, 130, 80, 0.85);
+}
+
+.countdown h2 {
+  margin: 0;
+
+  font-size: 25px;
+
+  font-weight: 500;
+
+  letter-spacing: -0.035em;
+
+  color: #2c2c2c;
+}
+
+
+/* =========================================
+   COUNTDOWN
+========================================= */
+
+.countdown__grid {
+  display: grid;
+
+  grid-template-columns: repeat(4, 1fr);
+
+  max-width: 600px;
+
+  margin: 30px auto 26px;
+
+  border-top: 1px solid rgba(0, 0, 0, 0.055);
+
+  border-bottom: 1px solid rgba(0, 0, 0, 0.055);
+}
+
+.countdown__item {
+  position: relative;
+
+  padding: 18px 10px;
+}
+
+
+/* divider */
+
+.countdown__item + .countdown__item::before {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  top: 50%;
+
+  width: 1px;
+  height: 32px;
+
+  transform: translateY(-50%);
+
+  background: rgba(0, 0, 0, 0.07);
+}
+
+
+/* =========================================
+   NUMBER
+========================================= */
+
+.countdown__item strong {
+  display: block;
+
+  font-size: clamp(28px, 5vw, 42px);
+
+  line-height: 1;
+
+  font-weight: 500;
+
+  letter-spacing: -0.045em;
+
+  color: #292929;
+
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* =========================================
+   LABEL
+========================================= */
+
+.countdown__item span {
+  display: block;
+
+  margin-top: 8px;
+
+  font-size: 9px;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.12em;
+
+  color: #999;
+}
+
+
+/* =========================================
+   SAVE THE DATE
+========================================= */
+
+.countdown .button {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
+  padding: 10px 17px;
+
+  border-radius: 999px;
+
+  border: 1px solid rgba(0, 0, 0, 0.07);
+
+  background: rgba(255, 255, 255, 0.72);
+
+  color: #444;
+
+  font-size: 11px;
+
+  font-weight: 500;
+
+  box-shadow:
+    0 3px 10px rgba(0, 0, 0, 0.035);
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  transition:
+    background 0.2s ease,
+    transform 0.15s ease,
+    box-shadow 0.2s ease;
+}
+
+.countdown .button:hover {
+  background: rgba(255, 255, 255, 0.95);
+
+  transform: translateY(-1px);
+
+  box-shadow:
+    0 5px 14px rgba(0, 0, 0, 0.06);
+}
+
+.countdown .button:active {
+  transform: scale(0.96);
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .countdown {
+    padding: 14px 0;
+  }
+
+  .countdown .section--compact {
+    padding: 28px 18px;
+
+    border-radius: 24px;
+  }
+
+  .countdown h2 {
+    font-size: 22px;
+  }
+
+  .countdown__grid {
+    margin-top: 25px;
+    margin-bottom: 23px;
+  }
+
+  .countdown__item {
+    padding: 16px 5px;
+  }
+
+  .countdown__item strong {
+    font-size: 26px;
+  }
+
+  .countdown__item span {
+    margin-top: 7px;
+
+    font-size: 8px;
+
+    letter-spacing: 0.08em;
+  }
+
+  .countdown .button {
+    padding: 10px 16px;
+  }
+}
+.countdown {
+  position: relative;
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(28, 67, 55, 0.98),
+      rgba(22, 57, 46, 0.98)
+    );
+
+  color: #fff;
+}
+.countdown::before {
+  content: "";
+
+  position: absolute;
+
+  width: 280px;
+  height: 280px;
+
+  top: -100px;
+  right: -70px;
+
+  background:
+    url("/images/botanical-right.svg")
+    no-repeat center / contain;
+
+  opacity: 0.08;
+
+  pointer-events: none;
+}
+
+.countdown::after {
+  content: "";
+
+  position: absolute;
+
+  width: 280px;
+  height: 280px;
+
+  bottom: -110px;
+  left: -80px;
+
+  background:
+    url("/images/botanical-left.svg")
+    no-repeat center / contain;
+
+  opacity: 0.06;
+
+  transform: scaleX(-1);
+
+  pointer-events: none;
+}
+.countdown .section {
+  position: relative;
+  z-index: 1;
+}
+.countdown {
+  background:
+    radial-gradient(
+      circle at 85% 15%,
+      rgba(255,255,255,.08),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 10% 90%,
+      rgba(255,255,255,.05),
+      transparent 30%
+    ),
+    var(--green);
+
+  color: #fff;
+}
+
+.countdown {
+  padding: 20px 0;
+
+  background:
+    radial-gradient(
+      circle at 85% 15%,
+      rgba(255,255,255,.08),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 10% 90%,
+      rgba(255,255,255,.05),
+      transparent 30%
+    ),
+    var(--green);
+
+  color: #fff;
+}
+
+.countdown .section--compact {
+  background: rgba(255, 255, 255, 0.06);
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+
+  box-shadow:
+    0 15px 40px rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 rgba(255,255,255,.08);
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.countdown h2 {
+  color: #fff;
+}
+
+.countdown__item strong {
+  color: var(--gold-light);
+}
+
+.countdown__item span {
+  color: rgba(255,255,255,.65);
+}
+
+.countdown__grid {
+  border-top-color: rgba(255,255,255,.12);
+  border-bottom-color: rgba(255,255,255,.12);
+}
+
+.countdown__item + .countdown__item::before {
+  background: rgba(255,255,255,.12);
+}
+
+/* =========================================
+   BOTTOM NAV — APPLE / iOS FLOATING STYLE
+========================================= */
+
+.bottom-nav {
+  position: fixed;
+
+  left: 50%;
+
+  bottom: 18px;
+
+  z-index: 1000;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 4px;
+
+  padding: 6px;
+
+  transform: translateX(-50%);
+
+  background: rgba(255, 255, 255, 0.78);
+
+  border: 1px solid rgba(255, 255, 255, 0.9);
+
+  border-radius: 999px;
+
+  box-shadow:
+    0 10px 35px rgba(0, 0, 0, 0.12),
+    0 2px 8px rgba(0, 0, 0, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+
+  backdrop-filter: blur(20px) saturate(150%);
+
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+}
+
+
+/* =========================================
+   NAV ITEM
+========================================= */
+
+.bottom-nav a,
+.bottom-nav button {
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 5px;
+
+  min-width: 54px;
+
+  height: 36px;
+
+  padding: 0 12px;
+
+  border: 0;
+
+  border-radius: 999px;
+
+  background: transparent;
+
+  color: #6f6f6f;
+
+  font-family: inherit;
+
+  font-size: 11px;
+
+  font-weight: 500;
+
+  text-decoration: none;
+
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.15s ease;
+}
+
+
+/* =========================================
+   HOVER
+========================================= */
+
+.bottom-nav a:hover,
+.bottom-nav button:hover {
+  background: rgba(0, 0, 0, 0.045);
+
+  color: #2c2c2c;
+}
+
+
+/* =========================================
+   ACTIVE / PRESS
+========================================= */
+
+.bottom-nav a:active,
+.bottom-nav button:active {
+  transform: scale(0.94);
+}
+
+
+/* =========================================
+   MUSIC ICON
+========================================= */
+
+.bottom-nav button svg {
+  width: 14px;
+
+  height: 14px;
+
+  flex-shrink: 0;
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+  .bottom-nav {
+    bottom: 14px;
+
+    width: max-content;
+
+    max-width: calc(100% - 28px);
+
+    padding: 5px;
+  }
+
+  .bottom-nav a,
+  .bottom-nav button {
+    min-width: 52px;
+
+    height: 36px;
+
+    padding: 0 10px;
+
+    font-size: 10px;
+  }
+
+}
+body {
+  padding-bottom: 80px;
+}
+.bottom-nav {
+  margin-bottom: env(safe-area-inset-bottom);
+}
+.bottom-nav {
+  bottom: calc(14px + env(safe-area-inset-bottom));
+}
+.bottom-nav {
+  background: rgba(250, 248, 242, 0.82);
+
+  border: 1px solid rgba(255, 255, 255, 0.9);
+
+  box-shadow:
+    0 10px 35px rgba(0, 0, 0, 0.12),
+    0 2px 8px rgba(0, 0, 0, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+}
+
+.bottom-nav a,
+.bottom-nav button {
+  color: #77736c;
+}
+
+.bottom-nav a:hover,
+.bottom-nav button:hover {
+  color: var(--green);
+  background: rgba(69, 91, 73, 0.07);
+}
+.bottom-nav a.active {
+  color: var(--green);
+
+  background: rgba(69, 91, 73, 0.09);
+
+  font-weight: 600;
+}
+
+/* =========================================
+   LOVE STORY — APPLE MINIMAL TIMELINE
+========================================= */
+
+.story {
+  position: relative;
+}
+
+
+/* =========================================
+   TIMELINE
+========================================= */
+
+.story__timeline {
+  position: relative;
+
+  max-width: 680px;
+
+  margin: 48px auto 0;
+}
+
+
+/* =========================================
+   ITEM
+========================================= */
+
+.story__item {
+  position: relative;
+
+  display: grid;
+
+  grid-template-columns: 62px 1fr;
+
+  gap: 22px;
+
+  min-height: 145px;
+}
+
+
+/* =========================================
+   LEFT NUMBER / LINE
+========================================= */
+
+.story__line {
+  position: relative;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: flex-start;
+}
+
+
+/* vertical line */
+
+.story__line::after {
+  content: "";
+
+  position: absolute;
+
+  top: 38px;
+
+  bottom: -20px;
+
+  left: 50%;
+
+  width: 1px;
+
+  background: rgba(69, 91, 73, 0.14);
+
+  transform: translateX(-50%);
+}
+
+
+/* remove line from last item */
+
+.story__item:last-child .story__line::after {
+  display: none;
+}
+
+
+/* number */
+
+.story__line span {
+  position: relative;
+
+  z-index: 2;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  width: 38px;
+
+  height: 38px;
+
+  border-radius: 50%;
+
+  background: rgba(69, 91, 73, 0.08);
+
+  border: 1px solid rgba(69, 91, 73, 0.12);
+
+  color: var(--green);
+
+  font-size: 10px;
+
+  font-weight: 600;
+
+  letter-spacing: 0.05em;
+
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+
+/* =========================================
+   CONTENT
+========================================= */
+
+.story__content {
+  padding: 2px 0 42px;
+}
+
+.story__content h3 {
+  margin: 0 0 8px;
+
+  font-size: 20px;
+
+  font-weight: 500;
+
+  letter-spacing: -0.025em;
+
+  color: #2c2c2c;
+}
+
+.story__content p {
+  max-width: 500px;
+
+  margin: 0;
+
+  font-size: 13px;
+
+  line-height: 1.75;
+
+  color: #777;
+
+  letter-spacing: -0.005em;
+}
+
+
+/* =========================================
+   SUBTLE DIVIDER
+========================================= */
+
+.story__item:not(:last-child) .story__content {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.055);
+}
+
+
+/* =========================================
+   HOVER
+========================================= */
+
+.story__item {
+  transition: transform 0.2s ease;
+}
+
+.story__item:hover {
+  transform: translateX(2px);
+}
+
+.story__item:hover .story__line span {
+  background: rgba(69, 91, 73, 0.13);
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+  .story__timeline {
+    margin-top: 38px;
+  }
+
+  .story__item {
+    grid-template-columns: 48px 1fr;
+
+    gap: 16px;
+
+    min-height: 130px;
+  }
+
+  .story__line span {
+    width: 34px;
+
+    height: 34px;
+
+    font-size: 9px;
+  }
+
+  .story__line::after {
+    top: 34px;
+
+    bottom: -16px;
+  }
+
+  .story__content {
+    padding-bottom: 32px;
+  }
+
+  .story__content h3 {
+    font-size: 18px;
+  }
+
+  .story__content p {
+    font-size: 12px;
+
+    line-height: 1.7;
+  }
+}
+/* =========================================
+   OPENING — FULL SCREEN
+========================================= */
+
+.opening {
+  position: fixed;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100dvh;
+  min-height: 100vh;
+
+  z-index: 1000;
+
+  display: grid;
+  place-items: center;
+
+  color: #fff;
+
+  text-align: center;
+
+  overflow: hidden;
+
+  margin: 0;
+  padding: 0;
+
+  box-sizing: border-box;
+}
+.opening__backdrop {
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(25, 45, 38, 0.28),
+      rgba(25, 45, 38, 0.7)
+    ),
+    url("/images/cover.jpg");
+
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+.opening__content {
+  position: relative;
+  z-index: 2;
+  padding: 25px;
+  animation: fadeUp 1.1s ease both;
+}
+.opening__content {
+  position: relative;
+
+  z-index: 2;
+
+  width: 100%;
+  max-width: 600px;
+
+  padding: 24px;
+
+  box-sizing: border-box;
+
+  animation: fadeUp 1.1s ease both;
+}
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+* {
+  box-sizing: border-box;
+}
+@media (max-width: 600px) {
+  .opening {
+    height: 100dvh;
+    min-height: 100vh;
+  }
+
+  .opening__content {
+    padding: 20px;
+  }
+
+  .opening h1 {
+    font-size: clamp(60px, 18vw, 90px);
+    line-height: 0.75;
+    margin: 28px 0;
+  }
+
+  .opening__guest {
+    margin: 45px 0 24px;
+  }
+}
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+.opening {
+  position: fixed;
+  inset: 0;
+
+  width: 100%;
+  height: 100dvh;
+  min-height: 100vh;
+
+  z-index: 1000;
+
+  display: grid;
+  place-items: center;
+
+  margin: 0;
+  padding: 0;
+
+  overflow: hidden;
+
+  color: #fff;
+  text-align: center;
+}
+.opening h1 {
+  font-size: clamp(70px, 14vw, 130px);
+  line-height: 0.8;
+  margin: 35px 0;
+}
+
+.opening h1 span {
+  display: block;
+  margin: 12px 0;
+
+  font-size: 0.38em;
+
+  line-height: 1;
+
+  color: var(--gold-light);
 }
