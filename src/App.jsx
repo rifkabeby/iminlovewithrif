@@ -1090,29 +1090,37 @@ function Closing() {
 function BottomNav({ musicOn, onMusic }) {
   const [active, setActive] = useState("home");
 
-  useEffect(() => {
-    const sections = document.querySelectorAll("section[id]");
+ useEffect(() => {
+  const sections = document.querySelectorAll("section[id]");
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+  const handleScroll = () => {
+    const scrollPosition = window.scrollY + window.innerHeight * 0.35;
 
-        if (visible.length > 0) {
-          setActive(visible[0].target.id);
-        }
-      },
-      {
-        rootMargin: "-35% 0px -55% 0px",
-        threshold: [0.1, 0.25, 0.5],
-      },
-    );
+    let currentSection = "home";
 
-    sections.forEach((section) => observer.observe(section));
+    sections.forEach((section) => {
+      const sectionTop = section.offsetTop;
+      const sectionBottom = sectionTop + section.offsetHeight;
 
-    return () => observer.disconnect();
-  }, []);
+      if (
+        scrollPosition >= sectionTop &&
+        scrollPosition < sectionBottom
+      ) {
+        currentSection = section.id;
+      }
+    });
+
+    setActive(currentSection);
+  };
+
+  window.addEventListener("scroll", handleScroll, { passive: true });
+
+  handleScroll();
+
+  return () => {
+    window.removeEventListener("scroll", handleScroll);
+  };
+}, []);
 
   return (
     <nav className="bottom-nav">

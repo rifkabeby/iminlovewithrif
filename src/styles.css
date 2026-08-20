@@ -2829,44 +2829,35 @@ closing
 }
 
 /* =========================================
-   BOTTOM NAV — APPLE / iOS FLOATING STYLE
+   BOTTOM NAV — APPLE GLASS / iOS STYLE
 ========================================= */
-
 .bottom-nav {
   position: fixed;
-
   left: 50%;
-
-  bottom: 18px;
-
+  bottom: calc(14px + env(safe-area-inset-bottom));
   z-index: 1000;
 
   display: flex;
-
   align-items: center;
-
   gap: 4px;
 
   padding: 6px;
 
   transform: translateX(-50%);
 
-  background: rgba(255, 255, 255, 0.78);
-
-  border: 1px solid rgba(255, 255, 255, 0.9);
-
+  /* DARK TRANSPARENT GLASS */
+  background: rgba(75, 80, 74, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 999px;
 
   box-shadow:
-    0 10px 35px rgba(0, 0, 0, 0.12),
-    0 2px 8px rgba(0, 0, 0, 0.05),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    0 12px 35px rgba(0, 0, 0, 0.18),
+    0 3px 10px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
 
   backdrop-filter: blur(20px) saturate(150%);
-
   -webkit-backdrop-filter: blur(20px) saturate(150%);
 }
-
 
 /* =========================================
    NAV ITEM
@@ -2875,45 +2866,36 @@ closing
 .bottom-nav a,
 .bottom-nav button {
   display: inline-flex;
-
   align-items: center;
-
   justify-content: center;
-
   gap: 5px;
 
   min-width: 54px;
-
   height: 36px;
 
   padding: 0 12px;
 
   border: 0;
-
   border-radius: 999px;
 
   background: transparent;
 
-  color: #6f6f6f;
+  color: rgba(255, 255, 255, 0.82);
 
   font-family: inherit;
-
   font-size: 11px;
-
   font-weight: 500;
 
   text-decoration: none;
-
   white-space: nowrap;
 
   cursor: pointer;
 
   transition:
-    background 0.2s ease,
-    color 0.2s ease,
+    background 0.25s ease,
+    color 0.25s ease,
     transform 0.15s ease;
 }
-
 
 /* =========================================
    HOVER
@@ -2921,14 +2903,28 @@ closing
 
 .bottom-nav a:hover,
 .bottom-nav button:hover {
-  background: rgba(0, 0, 0, 0.045);
-
-  color: #2c2c2c;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
 }
 
+/* =========================================
+   ACTIVE
+========================================= */
+
+.bottom-nav a.active {
+  background: rgba(255, 255, 255, 0.18);
+
+  color: #ffffff;
+
+  font-weight: 600;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 2px 8px rgba(0, 0, 0, 0.08);
+}
 
 /* =========================================
-   ACTIVE / PRESS
+   PRESS
 ========================================= */
 
 .bottom-nav a:active,
@@ -2936,89 +2932,35 @@ closing
   transform: scale(0.94);
 }
 
-
 /* =========================================
    MUSIC ICON
 ========================================= */
 
 .bottom-nav button svg {
   width: 14px;
-
   height: 14px;
-
   flex-shrink: 0;
 }
-
 
 /* =========================================
    MOBILE
 ========================================= */
 
 @media (max-width: 600px) {
-
   .bottom-nav {
-    bottom: 14px;
-
-    width: max-content;
-
+    bottom: calc(12px + env(safe-area-inset-bottom));
     max-width: calc(100% - 28px);
-
     padding: 5px;
   }
 
   .bottom-nav a,
   .bottom-nav button {
     min-width: 52px;
-
     height: 36px;
-
     padding: 0 10px;
-
     font-size: 10px;
   }
-
 }
-body {
-  padding-bottom: 80px;
-}
-.bottom-nav {
-  margin-bottom: env(safe-area-inset-bottom);
-}
-.bottom-nav {
-  bottom: calc(14px + env(safe-area-inset-bottom));
-}
-.bottom-nav {
-  background: rgba(250, 248, 242, 0.82);
-
-  border: 1px solid rgba(255, 255, 255, 0.9);
-
-  box-shadow:
-    0 10px 35px rgba(0, 0, 0, 0.12),
-    0 2px 8px rgba(0, 0, 0, 0.05),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95);
-
-  backdrop-filter: blur(20px) saturate(150%);
-  -webkit-backdrop-filter: blur(20px) saturate(150%);
-}
-
-.bottom-nav a,
-.bottom-nav button {
-  color: #77736c;
-}
-
-.bottom-nav a:hover,
-.bottom-nav button:hover {
-  color: var(--green);
-  background: rgba(69, 91, 73, 0.07);
-}
-.bottom-nav a.active {
-  color: var(--green);
-
-  background: rgba(69, 91, 73, 0.09);
-
-  font-weight: 600;
-}
-
 /* =========================================
    LOVE STORY — APPLE MINIMAL TIMELINE
 ========================================= */
@@ -3373,6 +3315,53 @@ body {
 
   color: #fff;
 }
+.button--gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 180px;
+  padding: 13px 26px;
+
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 999px;
+
+  /* Glass effect */
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+/* background: rgba(255, 248, 235, 0.14); */
+  border: 1px solid rgba(255, 230, 190, 0.55);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.35),
+    0 8px 30px rgba(0, 0, 0, 0.12);
+
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+}
+
+.button--gold:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.8);
+
+  transform: translateY(-2px);
+
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.45),
+    0 12px 35px rgba(0, 0, 0, 0.16);
+}
+
+.button--gold:active {
+  transform: scale(0.97);
+}
+
 /* =========================================
    instagram
 ========================================= */
