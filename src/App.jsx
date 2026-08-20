@@ -702,31 +702,41 @@ function RSVP({ guestName, guestId, guestToken }) {
   const [messagesLoading, setMessagesLoading] = useState(true);
 
   // =========================
-  // LOAD MESSAGE DARI RSVP
-  // =========================
-  useEffect(() => {
-    const loadMessages = async () => {
-      const { data, error } = await supabase
-        .from("rsvps")
-        .select("id, name, message, created_at")
-        .not("message", "is", null)
-        .neq("message", "")
-        .order("created_at", {
-          ascending: false,
-        });
+// LOAD MESSAGE DARI RSVP
+// =========================
+useEffect(() => {
+  const loadMessages = async () => {
+    setMessagesLoading(true);
+ console.log(
+      "Supabase URL:",
+      import.meta.env.VITE_SUPABASE_URL
+    );
+    const { data, error } = await supabase
+      .from("rsvps")
+      .select("id, name, message, created_at")
+      .not("message", "is", null)
+      .neq("message", "")
+      .order("created_at", {
+        ascending: false,
+      });
 
-      if (error) {
-        console.error("RSVP messages error:", error);
-      } else {
-        setMessages(data || []);
-      }
+    console.log("=== RSVP MESSAGES ===");
+    console.log("Data:", data);
+    console.log("Error:", error);
+    console.log("Jumlah:", data?.length);
 
-      setMessagesLoading(false);
-    };
+    if (error) {
+      console.error("RSVP messages error:", error);
+      setMessages([]);
+    } else {
+      setMessages(data || []);
+    }
 
-    loadMessages();
-  }, []);
+    setMessagesLoading(false);
+  };
 
+  loadMessages();
+}, []);
   const update = (key, value) => {
     setForm((f) => ({
       ...f,
