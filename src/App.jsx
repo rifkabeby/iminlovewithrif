@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { wedding } from "./data";
 import { supabase } from "./lib/supabase";
+import { FaInstagram } from "react-icons/fa";
 
 function Icon({ name }) {
   const paths = {
@@ -104,7 +105,7 @@ function Opening({ onOpen, guest }) {
         <div className="opening__date">{wedding.date}</div>
 
         <div className="opening__guest">
-          <span>Kepada Yth.</span>
+          <span>Dear,</span>
 
           <strong>{guest || "Tamu Undangan"}</strong>
         </div>
@@ -248,8 +249,14 @@ function Couple() {
 
           <p>{wedding.groom.parents}</p>
 
-          <a href={wedding.groom.instagram} className="text-link">
-            Instagram
+          <a
+            href={wedding.groom.instagram}
+            className="instagram-button"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <FaInstagram />
+            imampatria
           </a>
         </div>
 
@@ -271,8 +278,14 @@ function Couple() {
 
           <p>{wedding.bride.parents}</p>
 
-          <a href={wedding.bride.instagram} className="text-link">
-            Instagram
+          <a
+            href={wedding.bride.instagram}
+            className="instagram-button"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <FaInstagram />
+            rifkabeby
           </a>
         </div>
       </div>
