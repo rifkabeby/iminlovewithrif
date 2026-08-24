@@ -48,7 +48,7 @@ brideImages: [
   bride: {
     name: "Rifka",
     fullName: "Rifka Beby Dwiayuni",
-    parents: "Second Daughter of Mr. Bambang Suprayogo & the late Mrs. Riswidaressy",
+    parents: "Second Daughter of Mr. Bambang Suprayogo & Almh. Mrs. Riswidaressy",
     instagram: "https://www.instagram.com/rifkabeby/?hl=en",
   },
 
@@ -61,6 +61,7 @@ brideImages: [
     place: "Villa Srimanganti",
     address: "East Jakarta",
     maps: "https://maps.app.goo.gl/e75fFiEtonG3BDP99",
+    note: "An intimate gathering with close family and dear friends.",
   },
 
   reception: {
@@ -80,11 +81,11 @@ brideImages: [
   banks: [
     {
       name: "BCA",
-      number: "1234567890",
-      holder: "Rifka Beby",
+      number: "7402061378",
+      holder: "Rifka Beby Dwiayuni",
     },
     {
-      name: "Mandiri",
+      name: "BNI",
       number: "9876543210",
       holder: "Imam Patria Ranggis",
     },

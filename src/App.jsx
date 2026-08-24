@@ -375,6 +375,7 @@ function EventCard({ title, event }) {
       <p className="event-card__time">{event.time}</p>
       <div className="event-card__place">{event.place}</div>
       <p>{event.address}</p>
+      {event.note && <p className="event-card__note">{event.note}</p>}
       <a
         className="button button--small"
         href={event.maps}
@@ -612,11 +613,11 @@ function Gift({ onClose }) {
 
         <div className="eyebrow">Wedding Gift</div>
 
-        <h2>Tanda Kasih</h2>
+        <h2>Wedding Gift</h2>
 
         <p>
-          Bagi keluarga dan sahabat yang ingin memberikan tanda kasih, dapat
-          melalui:
+          For family and friends who wish to share their love and blessings with
+          us, you may do so through:
         </p>
 
         <div className="bank-list">
@@ -675,7 +676,7 @@ function Gift({ onClose }) {
                 <span>Wedding Gift</span>
 
                 {copied === index && (
-                  <span className="bank-card__copied">Tersalin ✓</span>
+                  <span className="bank-card__copied">Copied ✓</span>
                 )}
               </div>
             </div>
@@ -884,7 +885,7 @@ function RSVP({ guestName, guestId, guestToken }) {
           disabled={loading}
         >
           <Icon name="send" />
-          {loading ? "Sending..." : "Send RSVP"}
+          {loading ? "Sending..." : "Send"}
         </button>
 
         {sent && (
