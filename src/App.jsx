@@ -256,7 +256,7 @@ function Couple() {
             rel="noopener noreferrer"
           >
             <FaInstagram />
-            imampatria
+            Imam Patria
           </a>
         </div>
 
@@ -285,7 +285,7 @@ function Couple() {
             rel="noopener noreferrer"
           >
             <FaInstagram />
-            rifkabeby
+            Rifka Beby
           </a>
         </div>
       </div>
@@ -702,41 +702,38 @@ function RSVP({ guestName, guestId, guestToken }) {
   const [messagesLoading, setMessagesLoading] = useState(true);
 
   // =========================
-// LOAD MESSAGE DARI RSVP
-// =========================
-useEffect(() => {
-  const loadMessages = async () => {
-    setMessagesLoading(true);
- console.log(
-      "Supabase URL:",
-      import.meta.env.VITE_SUPABASE_URL
-    );
-    const { data, error } = await supabase
-      .from("rsvps")
-      .select("id, name, message, created_at")
-      .not("message", "is", null)
-      .neq("message", "")
-      .order("created_at", {
-        ascending: false,
-      });
+  // LOAD MESSAGE DARI RSVP
+  // =========================
+  useEffect(() => {
+    const loadMessages = async () => {
+      setMessagesLoading(true);
+      console.log("Supabase URL:", import.meta.env.VITE_SUPABASE_URL);
+      const { data, error } = await supabase
+        .from("rsvps")
+        .select("id, name, message, created_at")
+        .not("message", "is", null)
+        .neq("message", "")
+        .order("created_at", {
+          ascending: false,
+        });
 
-    console.log("=== RSVP MESSAGES ===");
-    console.log("Data:", data);
-    console.log("Error:", error);
-    console.log("Jumlah:", data?.length);
+      console.log("=== RSVP MESSAGES ===");
+      console.log("Data:", data);
+      console.log("Error:", error);
+      console.log("Jumlah:", data?.length);
 
-    if (error) {
-      console.error("RSVP messages error:", error);
-      setMessages([]);
-    } else {
-      setMessages(data || []);
-    }
+      if (error) {
+        console.error("RSVP messages error:", error);
+        setMessages([]);
+      } else {
+        setMessages(data || []);
+      }
 
-    setMessagesLoading(false);
-  };
+      setMessagesLoading(false);
+    };
 
-  loadMessages();
-}, []);
+    loadMessages();
+  }, []);
   const update = (key, value) => {
     setForm((f) => ({
       ...f,
@@ -803,24 +800,14 @@ useEffect(() => {
       }
 
       // =========================
-      // PESAN WHATSAPP
+      // SUCCESS
       // =========================
-      const text = [
-        "Halo Rifka & Imam, saya ingin konfirmasi kehadiran.",
-        `Nama: ${form.name.trim()}`,
-        `Jumlah: ${form.guests}`,
-        `Konfirmasi: ${form.attendance}`,
-        form.message.trim() ? `Pesan: ${form.message.trim()}` : "",
-      ]
-        .filter(Boolean)
-        .join("\n");
-
-      window.open(
-        `https://wa.me/${wedding.whatsapp}?text=${encodeURIComponent(text)}`,
-        "_blank",
-      );
-
       setSent(true);
+      setForm((f) => ({
+        ...f,
+        attendance: "",
+        message: "",
+      }));
     } catch (err) {
       console.error("RSVP error:", err);
 
@@ -829,7 +816,6 @@ useEffect(() => {
       setLoading(false);
     }
   };
-
   return (
     <section className="section rsvp reveal" id="rsvp">
       <div className="eyebrow">Kindly Reply</div>
@@ -898,7 +884,7 @@ useEffect(() => {
           disabled={loading}
         >
           <Icon name="send" />
-          {loading ? "Saving..." : "Send RSVP"}
+          {loading ? "Sending..." : "Send RSVP"}
         </button>
 
         {sent && (
@@ -1100,37 +1086,34 @@ function Closing() {
 function BottomNav({ musicOn, onMusic }) {
   const [active, setActive] = useState("home");
 
- useEffect(() => {
-  const sections = document.querySelectorAll("section[id]");
+  useEffect(() => {
+    const sections = document.querySelectorAll("section[id]");
 
-  const handleScroll = () => {
-    const scrollPosition = window.scrollY + window.innerHeight * 0.35;
+    const handleScroll = () => {
+      const scrollPosition = window.scrollY + window.innerHeight * 0.35;
 
-    let currentSection = "home";
+      let currentSection = "home";
 
-    sections.forEach((section) => {
-      const sectionTop = section.offsetTop;
-      const sectionBottom = sectionTop + section.offsetHeight;
+      sections.forEach((section) => {
+        const sectionTop = section.offsetTop;
+        const sectionBottom = sectionTop + section.offsetHeight;
 
-      if (
-        scrollPosition >= sectionTop &&
-        scrollPosition < sectionBottom
-      ) {
-        currentSection = section.id;
-      }
-    });
+        if (scrollPosition >= sectionTop && scrollPosition < sectionBottom) {
+          currentSection = section.id;
+        }
+      });
 
-    setActive(currentSection);
-  };
+      setActive(currentSection);
+    };
 
-  window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("scroll", handleScroll, { passive: true });
 
-  handleScroll();
+    handleScroll();
 
-  return () => {
-    window.removeEventListener("scroll", handleScroll);
-  };
-}, []);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
 
   return (
     <nav className="bottom-nav">

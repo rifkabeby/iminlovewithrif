@@ -30,7 +30,16 @@ export default function Admin() {
   const [newGuestName, setNewGuestName] = useState("");
   const [addingGuest, setAddingGuest] = useState(false);
   const [addGuestMessage, setAddGuestMessage] = useState("");
+  const [rsvpPage, setRsvpPage] = useState(1);
+  const rsvpsPerPage = 10;
+  const rsvpStartIndex = (rsvpPage - 1) * rsvpsPerPage;
 
+  const paginatedRsvps = rsvps.slice(
+    rsvpStartIndex,
+    rsvpStartIndex + rsvpsPerPage,
+  );
+
+  const totalRsvpPages = Math.ceil(rsvps.length / rsvpsPerPage);
   const loadGuests = async () => {
     const { data, error } = await supabase
       .from("guests")
@@ -381,7 +390,7 @@ export default function Admin() {
                     <td colSpan="5">Belum ada RSVP.</td>
                   </tr>
                 ) : (
-                  rsvps.map((item) => (
+                  paginatedRsvps.map((item) => (
                     <tr key={item.id}>
                       <td>
                         <strong>{item.name}</strong>
@@ -401,6 +410,45 @@ export default function Admin() {
                 )}
               </tbody>
             </table>
+
+            {/* PAGINATION */}
+            <div className="admin-pagination">
+              <div className="admin-pagination__info">
+                Menampilkan{" "}
+                <strong>{rsvps.length === 0 ? 0 : rsvpStartIndex + 1}</strong>
+                {"–"}
+                <strong>
+                  {Math.min(rsvpStartIndex + rsvpsPerPage, rsvps.length)}
+                </strong>
+                {" dari "}
+                <strong>{rsvps.length}</strong> RSVP
+              </div>
+
+              <div className="admin-pagination__controls">
+                <button
+                  className="button"
+                  disabled={rsvpPage === 1}
+                  onClick={() => setRsvpPage((page) => Math.max(1, page - 1))}
+                >
+                  ← Sebelumnya
+                </button>
+
+                <span>
+                  Halaman <strong>{rsvpPage}</strong> dari{" "}
+                  <strong>{totalRsvpPages || 1}</strong>
+                </span>
+
+                <button
+                  className="button"
+                  disabled={rsvpPage >= totalRsvpPages || totalRsvpPages === 0}
+                  onClick={() =>
+                    setRsvpPage((page) => Math.min(totalRsvpPages, page + 1))
+                  }
+                >
+                  Berikutnya →
+                </button>
+              </div>
+            </div>
           </div>
         </section>
         {/* =========================
@@ -511,24 +559,41 @@ export default function Admin() {
                         </td>
 
                         <td>
-                          <div className="admin-guest-actions">
-                            <button
-                              className="button"
-                              onClick={() => {
-                                navigator.clipboard.writeText(link);
-                              }}
-                            >
-                              Copy Link
-                            </button>
+  <div className="admin-guest-actions">
+    <button
+      className="button"
+      onClick={() => {
+        const message = `Dear ${guest.name},
 
-                            <button
-                              className="button button--danger"
-                              onClick={() => deleteGuest(guest.id, guest.name)}
-                            >
-                              Hapus
-                            </button>
-                          </div>
-                        </td>
+We are pleased to invite you to our wedding.
+
+Kindly check for more information about the event schedule and venue location by visiting:
+
+${link}
+
+It would be a great honor for us if you could attend and give us your blessing and prayers.
+
+Warm Regards,
+Imam & Rifka`;
+
+        const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(
+          message,
+        )}`;
+
+        window.open(whatsappUrl, "_blank");
+      }}
+    >
+      Kirim WhatsApp
+    </button>
+
+    <button
+      className="button button--danger"
+      onClick={() => deleteGuest(guest.id, guest.name)}
+    >
+      Hapus
+    </button>
+  </div>
+</td>
                       </tr>
                     );
                   })
@@ -583,7 +648,7 @@ export default function Admin() {
             WISHES
         ========================= */}
 
-        <section className="admin-card">
+        {/* <section className="admin-card">
           <div className="admin-card__header">
             <div>
               <div className="eyebrow">Wedding Wishes</div>
@@ -607,7 +672,7 @@ export default function Admin() {
               ))
             )}
           </div>
-        </section>
+        </section> */}
       </main>
       {showAddGuest && (
         <div className="modal-backdrop" onClick={() => setShowAddGuest(false)}>

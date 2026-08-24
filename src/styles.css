@@ -691,49 +691,91 @@ opening
 }
 
 /* =========================================
-hero
+   HERO — PHOTO SLIDESHOW
+   DIRECT CUT / NO FADE
 ========================================= */
+
 .hero {
   position: relative;
   overflow: hidden;
 }
 
+
+/* =========================
+   SLIDES
+========================= */
+
 .hero__slides {
   position: absolute;
   inset: 0;
+
+  width: 100%;
+  height: 100%;
+
   overflow: hidden;
 }
+
+
+/* Setiap foto */
 
 .hero__slide {
   position: absolute;
   inset: 0;
 
+  width: 100%;
+  height: 100%;
+
   background-size: cover;
   background-position: center;
+  background-repeat: no-repeat;
 
   opacity: 0;
 
-  transition: opacity 1s ease-in-out;
+  /*
+    PENTING:
+    Tidak ada transition.
+    Foto langsung berganti.
+  */
 
   z-index: 0;
 }
 
+
+/* Foto aktif */
+
 .hero__slide.is-active {
   opacity: 1;
+  z-index: 1;
 }
+
+
+/* =========================
+   OVERLAY
+========================= */
 
 .hero__backdrop {
   position: absolute;
   inset: 0;
 
+  width: 100%;
+  height: 100%;
+
   background: rgba(0, 0, 0, 0.25);
 
-  z-index: 1;
+  z-index: 2;
+
+  pointer-events: none;
 }
+
+
+/* =========================
+   CONTENT
+========================= */
 
 .hero__content {
   position: relative;
-  z-index: 2;
+
+  z-index: 3;
 }
 /* =========================================
 closing
@@ -792,24 +834,24 @@ closing
 .wish-list {
   max-height: 320px;
   overflow-y: auto;
-
   display: flex;
   flex-direction: column;
+  gap: 10px;
 
   margin-top: 28px;
-  padding: 6px;
+  padding: 10px;
 
-  background: rgba(255, 255, 255, 0.72);
-
-  border: 1px solid rgba(255, 255, 255, 0.9);
+  /* subtle glass container */
+  background: rgba(255, 255, 255, 0.38);
+  border: 1px solid rgba(255, 255, 255, 0.65);
   border-radius: 24px;
 
   box-shadow:
-    0 8px 30px rgba(0, 0, 0, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    0 8px 30px rgba(0, 0, 0, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
 
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
 }
 
 
@@ -826,33 +868,53 @@ closing
 }
 
 .wish-list::-webkit-scrollbar-thumb {
-  background: rgba(120, 120, 120, 0.22);
+  background: rgba(80, 80, 80, 0.18);
   border-radius: 999px;
 }
 
 
 /* =========================================
-   INDIVIDUAL WISH
+   INDIVIDUAL WISH — GLASS CHAT BUBBLE
 ========================================= */
 
 .wish {
+  position: relative;
+
   margin: 0;
   padding: 14px 16px;
 
-  background: transparent;
+  /* glass bubble */
+  background: rgba(255, 255, 255, 0.58);
 
+  border: 1px solid rgba(255, 255, 255, 0.72);
   border-radius: 18px;
+
+  box-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.045),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
 
   transition:
     background 0.2s ease,
-    transform 0.2s ease;
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 
-/* Hover */
+/* =========================================
+   HOVER
+========================================= */
 
 .wish:hover {
-  background: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.68);
+
+  transform: translateY(-1px);
+
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
 
@@ -865,10 +927,9 @@ closing
 
   font-size: 14px;
   font-weight: 600;
-
   letter-spacing: -0.01em;
 
-  color: #2c2c2c;
+  color: #2f332f;
 }
 
 
@@ -882,7 +943,7 @@ closing
   font-size: 13.5px;
   line-height: 1.55;
 
-  color: #555;
+  color: #555a55;
 
   letter-spacing: -0.01em;
 }
@@ -895,22 +956,22 @@ closing
 .wish-time {
   display: block;
 
-  margin-top: 5px;
+  margin-top: 6px;
 
   font-size: 11px;
 
-  color: #999;
+  color: #92958f;
 
   letter-spacing: -0.01em;
 }
 
 
 /* =========================================
-   DIVIDER
+   REMOVE OLD DIVIDER
 ========================================= */
 
 .wish + .wish {
-  border-top: 1px solid rgba(0, 0, 0, 0.055);
+  border-top: none;
 }
 /* =========================
    GALLERY CLICKABLE
@@ -1039,102 +1100,85 @@ closing
    BUTTON
 ========================================= */
 
-.rsvp .button--gold {
-  width: 100%;
+button.button.button--gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 
-  margin-top: 4px;
+  background: #c6a66c;
+  color: #ffffff;
 
-  padding: 13px 18px;
-
-  border: none;
-  border-radius: 16px;
-
-  background: #2c2c2c;
-
-  color: #fff;
-
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 600;
-
-  letter-spacing: -0.01em;
-
-  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
 
   box-shadow:
-    0 5px 15px rgba(0, 0, 0, 0.12);
+    0 6px 18px rgba(150, 120, 65, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
 
   transition:
-    transform 0.15s ease,
-    box-shadow 0.15s ease,
-    opacity 0.15s ease;
+    background 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.15s ease;
 }
 
-.rsvp .button--gold:hover {
-  transform: translateY(-1px);
+
+/* =========================================
+   HOVER
+========================================= */
+
+button.button.button--gold:hover {
+  background: #b89555;
+  color: #ffffff;
 
   box-shadow:
-    0 8px 20px rgba(0, 0, 0, 0.14);
+    0 8px 22px rgba(150, 120, 65, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
 }
 
-.rsvp .button--gold:active {
-  transform: scale(0.98);
+
+/* =========================================
+   CLICK / PRESS
+========================================= */
+
+button.button.button--gold:active {
+  background: #aa884d;
+  color: #ffffff;
+
+  transform: scale(0.97);
+
+  box-shadow:
+    0 3px 10px rgba(150, 120, 65, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 
-.rsvp .button--gold:disabled {
-  opacity: 0.55;
+
+/* =========================================
+   ICON
+========================================= */
+
+button.button.button--gold svg {
+  color: #ffffff;
+}
+
+
+/* =========================================
+   DISABLED / SENDING
+========================================= */
+
+button.button.button--gold:disabled {
+  background: #c6a66c;
+  color: rgba(255, 255, 255, 0.8);
+
+  opacity: 0.7;
   cursor: not-allowed;
+
+  transform: none;
+
+  box-shadow:
+    0 4px 12px rgba(150, 120, 65, 0.12);
 }
-
-/* =========================================
-   MESSAGE
-========================================= */
-
-.rsvp .success,
-.rsvp .error {
-  display: block;
-
-  margin-top: 12px;
-
-  text-align: center;
-
-  font-size: 12px;
-}
-
-.rsvp .success {
-  color: #687a5b;
-}
-
-.rsvp .error {
-  color: #a05c5c;
-}
-/* =========================================
-   bank card
-========================================= */
-.bank-card {
-  padding: 18px;
-  border-radius: 20px;
-  background: rgba(255, 255, 255, 0.7);
-  border: 1px solid rgba(0, 0, 0, 0.06);
-}
-
-.bank-card__number {
-  display: block;
-  margin: 10px 0 4px;
-  font-size: 18px;
-  letter-spacing: 0.04em;
-}
-
-.bank-card__holder {
-  color: #888;
-}
-
-.bank-card .button {
-  width: 100%;
-  margin-top: 14px;
-  border-radius: 14px;
-}
-
 /* =========================================
    APPLE / iOS STYLE — WEDDING GIFT MODAL
 ========================================= */
@@ -3192,87 +3236,127 @@ closing
 
 .opening {
   position: fixed;
-
   inset: 0;
 
   width: 100%;
   height: 100dvh;
   min-height: 100vh;
 
-  z-index: 1000;
+  margin: 0;
+  padding: 0;
 
   display: grid;
   place-items: center;
 
   color: #fff;
-
   text-align: center;
 
   overflow: hidden;
 
-  margin: 0;
-  padding: 0;
-
-  box-sizing: border-box;
+  z-index: 1000;
 }
-.opening__backdrop {
-  position: absolute;
 
+
+/* =========================================
+   OPENING SLIDES
+========================================= */
+
+.opening__slides {
+  position: absolute;
   inset: 0;
 
   width: 100%;
   height: 100%;
 
-  background-image:
-    linear-gradient(
-      180deg,
-      rgba(25, 45, 38, 0.28),
-      rgba(25, 45, 38, 0.7)
-    ),
-    url("/images/cover.jpg");
+  overflow: hidden;
 
-  background-position: center;
+  z-index: 0;
+}
+
+.opening__slide {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
   background-size: cover;
+  background-position: center;
   background-repeat: no-repeat;
+
+  opacity: 0;
+
+  z-index: 0;
 }
 
-html,
-body {
-  margin: 0;
-  padding: 0;
+.opening__slide.is-active {
+  opacity: 1;
+  z-index: 1;
 }
-* {
+
+
+/* =========================================
+   DARK / GREEN OVERLAY
+========================================= */
+
+.opening__backdrop {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  background: linear-gradient(
+    180deg,
+    rgba(25, 45, 38, 0.28),
+    rgba(25, 45, 38, 0.70)
+  );
+
+  z-index: 2;
+
+  pointer-events: none;
+}
+
+
+/* =========================================
+   CONTENT
+========================================= */
+
+.opening__content {
+  position: relative;
+
+  z-index: 3;
+
+  width: 100%;
+  max-width: 700px;
+
+  margin: 0 auto;
+  padding: 25px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  text-align: center;
+
   box-sizing: border-box;
-}
-@media (max-width: 600px) {
-  .opening {
-    height: 100dvh;
-    min-height: 100vh;
-  }
 
-  .opening__content {
-    padding: 20px;
-  }
-
-  .opening h1 {
-    font-size: clamp(60px, 18vw, 90px);
-    line-height: 0.75;
-    margin: 28px 0;
-  }
-
-  .opening__guest {
-    margin: 45px 0 24px;
-  }
-}
-html,
-body {
-  margin: 0;
-  padding: 0;
+  animation: fadeUp 1.1s ease both;
 }
 
-* {
-  box-sizing: border-box;
+.opening__content > * {
+  position: relative;
+
+  z-index: 4;
+
+  opacity: 1;
+  visibility: visible;
 }
+
+
+/* =========================================
+   TITLE
+========================================= */
 
 .opening h1 {
   width: 100%;
@@ -3282,6 +3366,7 @@ body {
   text-align: center;
 
   font-size: clamp(70px, 14vw, 130px);
+
   line-height: 0.75;
 }
 
@@ -3296,6 +3381,12 @@ body {
 
   color: var(--gold-light);
 }
+
+
+/* =========================================
+   GUEST
+========================================= */
+
 .opening__guest {
   width: 100%;
 
@@ -3315,27 +3406,37 @@ body {
 
   color: #fff;
 }
-.button--gold {
+
+
+/* =========================================
+   OPENING BUTTON — GLASS
+========================================= */
+
+.opening__content .button--gold {
+  position: relative;
+
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 8px;
 
   min-width: 180px;
+
   padding: 13px 26px;
 
-  border: 1px solid rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 230, 190, 0.55);
   border-radius: 999px;
 
-  /* Glass effect */
   background: rgba(255, 255, 255, 0.12);
+
   color: #fff;
-/* background: rgba(255, 248, 235, 0.14); */
-  border: 1px solid rgba(255, 230, 190, 0.55);
+
   backdrop-filter: blur(18px) saturate(140%);
   -webkit-backdrop-filter: blur(18px) saturate(140%);
 
   font-size: 12px;
   font-weight: 500;
+
   letter-spacing: 1.5px;
 
   box-shadow:
@@ -3344,12 +3445,26 @@ body {
 
   cursor: pointer;
 
-  transition: all 0.3s ease;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
-.button--gold:hover {
-  background: rgba(255, 255, 255, 0.2);
-  border-color: rgba(255, 255, 255, 0.8);
+
+/* Hover */
+
+.opening__content .button--gold:hover {
+  background: rgba(255, 255, 255, 0.20);
+
+  border-color: rgba(255, 255, 255, 0.80);
+
+  color: #fff;
 
   transform: translateY(-2px);
 
@@ -3358,10 +3473,41 @@ body {
     0 12px 35px rgba(0, 0, 0, 0.16);
 }
 
-.button--gold:active {
+
+/* Click */
+
+.opening__content .button--gold:active {
   transform: scale(0.97);
 }
 
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+  .opening {
+    height: 100dvh;
+    min-height: 100vh;
+  }
+
+  .opening__content {
+    padding: 20px;
+  }
+
+  .opening h1 {
+    font-size: clamp(60px, 18vw, 90px);
+
+    line-height: 0.75;
+
+    margin: 28px 0;
+  }
+
+  .opening__guest {
+    margin: 45px 0 24px;
+  }
+}
 /* =========================================
    instagram
 ========================================= */
@@ -3402,4 +3548,70 @@ body {
 
 .instagram-button svg {
   font-size: 17px;
+}
+/* =========================================
+   OPEN INVITATION — GLASS SKIN
+========================================= */
+
+.opening__content .button--gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 180px;
+  padding: 13px 26px;
+
+  border: 1px solid rgba(255, 255, 255, 0.45) !important;
+  border-radius: 999px;
+
+  /* GLASS */
+  background: rgba(255, 255, 255, 0.14) !important;
+  color: rgba(255, 255, 255, 0.95) !important;
+
+  backdrop-filter: blur(18px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(140%) !important;
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.35),
+    0 8px 30px rgba(0, 0, 0, 0.15);
+
+  cursor: pointer;
+
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.2s ease,
+    box-shadow 0.3s ease;
+}
+
+/* HOVER */
+.opening__content .button--gold:hover {
+  background: rgba(255, 255, 255, 0.22) !important;
+  border-color: rgba(255, 255, 255, 0.7) !important;
+  color: #fff !important;
+
+  transform: translateY(-2px);
+
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.45),
+    0 12px 35px rgba(0, 0, 0, 0.18);
+}
+
+/* CLICK */
+.opening__content .button--gold:active {
+  background: rgba(255, 255, 255, 0.18) !important;
+  color: #fff !important;
+  transform: scale(0.97);
+}
+
+/* FOCUS */
+.opening__content .button--gold:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 0.16) !important;
+  color: #fff !important;
 }
