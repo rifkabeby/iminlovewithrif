@@ -3657,3 +3657,25 @@ button.button.button--gold:disabled {
   background: rgba(255, 255, 255, 0.16) !important;
   color: #fff !important;
 }
+
+
+.opening .eyebrow {
+  color: #f3dfb3 !important;
+  font-weight: 600 !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55) !important;
+}
+.hero .eyebrow {
+  color: #f3dfb3 !important;
+  font-weight: 600 !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55) !important;
+}
+.opening h1 span {
+  color: #f3dfb3 !important;
+  opacity: 1 !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55) !important;
+}
+.hero h1 span {
+  color: #f3dfb3 !important;
+  opacity: 1 !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55) !important;
+}
