@@ -59,7 +59,7 @@ brideImages: [
     date: "Saturday, 12 September 2026",
     time: "08:00 – 09:30 AM",
     place: "Villa Srimanganti",
-    address: "East Jakarta",
+    address: "Jl. Raya Pkp No.34, RT.2/RW.8, Klp. Dua Wetan, Kec. Ciracas, Kota Jakarta Timur, Daerah Khusus Ibukota Jakarta 13720",
     maps: "https://maps.app.goo.gl/e75fFiEtonG3BDP99",
     note: "An intimate gathering with close family and dear friends.",
   },
@@ -68,7 +68,7 @@ brideImages: [
     date: "Saturday, 12 September 2026",
     time: "10:00 AM – 12:00 PM",
     place: "Villa Srimanganti",
-    address: "East Jakarta",
+    address: "Jl. Raya Pkp No.34, RT.2/RW.8, Klp. Dua Wetan, Kec. Ciracas, Kota Jakarta Timur, Daerah Khusus Ibukota Jakarta 13720",
     maps: "https://maps.app.goo.gl/e75fFiEtonG3BDP99",
   },
 
@@ -86,7 +86,7 @@ brideImages: [
     },
     {
       name: "BNI",
-      number: "9876543210",
+      number: "1731413181",
       holder: "Imam Patria Ranggis",
     },
   ],

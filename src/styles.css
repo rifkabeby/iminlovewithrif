@@ -1884,7 +1884,7 @@ button.button.button--gold:disabled {
 .event-card h3 {
   margin: 0 0 18px;
 
-  font-size: 18px;
+  font-size: 15px;
   font-weight: 500;
 
   letter-spacing: -0.025em;
@@ -1894,7 +1894,7 @@ button.button.button--gold:disabled {
 .event-card__date {
   margin-bottom: 5px;
 
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
 
   color: #3a3a3a;
@@ -1903,7 +1903,7 @@ button.button.button--gold:disabled {
 }
 
 .event-card__time {
-  font-size: 12px;
+  font-size: 14px;
 
   color: #888;
 }
@@ -1986,11 +1986,7 @@ button.button.button--gold:disabled {
 
   color: #444;
 }
-.event-card__time {
-  font-size: 19px;
-  font-weight: 600;
-  line-height: 1.4;
-}
+
 
 .event-card__note {
   margin: 8px auto 12px;
@@ -2017,7 +2013,7 @@ button.button.button--gold:disabled {
 }
 /* Jam: 08:00 – 09:30 AM */
 .event-card__time {
-  font-size: 20px;
+  font-size: 17px;
   font-weight: 600;
   line-height: 1.4;
   margin: 6px 0 12px;

@@ -201,7 +201,7 @@ function FadeImageSlider({ images, alt }) {
 
     const timer = setInterval(() => {
       setActive((current) => (current + 1) % images.length);
-    }, 5000);
+    }, 3000);
 
     return () => clearInterval(timer);
   }, [images]);
