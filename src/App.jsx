@@ -424,16 +424,16 @@ function Events() {
 function Story() {
   const stories = [
     [
-      "Awal Bertemu",
-      "Ceritakan bagaimana Imam dan Rifka pertama kali bertemu dan mulai mengenal satu sama lain.",
+      "The Beginning",
+      "A third-floor classroom at the Salemba campus bore witness to our first meeting. Sitting at the back of the room, I was left wide-eyed and spellbound as one of His most beautiful creations. With long, flowing curls walked in. As I silently offered up endless thanks, that exquisite being took the seat right next to me, further proving that love at first sight is truly real.",
     ],
     [
-      "Acara Lamaran",
-      "Ceritakan momen ketika kedua keluarga dipertemukan dan langkah menuju pernikahan dimulai.",
+      "The Promise",
+      "A box of chicken and rice bore witness as I declared my serious intentions to her father, my desire to ask for his beautiful daughter's hand in marriage. Her father warmly welcomed this sincere intent. Subsequently, June 27th marked the beginning of formally expressing this intention before both our extended families.",
     ],
     [
-      "Kami Menikah",
-      "Setelah perjalanan panjang, kami memilih untuk melanjutkan kisah ini dalam ikatan pernikahan.",
+      "The Vow",
+      "Love, affection, and even the occasional debate has added a dash to the journey of making a lifelong vow before God. The support of our extended families has made every step of the way feel effortless. May everything, we have planned come to fruition in accordance with His grace and blessing. Amen.",
     ],
   ];
 
