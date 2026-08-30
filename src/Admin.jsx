@@ -560,41 +560,43 @@ export default function Admin() {
 
                         <td>
   <div className="admin-guest-actions">
-    <button
-      className="button"
-      onClick={() => {
-        const message = [
-  `Dear ${guest.name},`,
-  ``,
-  `We are pleased to invite you to our wedding.`,
-  ``,
-  `Kindly check for more information about the event schedule and venue location by visiting:`,
-  ``,
-  `${link}`,
-  ``,
-  `It would be a great honor for us if you could attend and give us your blessing and prayers.`,
-  ``,
-  `Warm Regards,`,
-  `Imam & Rifka`,
-].join("\n");
+ <button
+  className="button"
+  onClick={() => {
+    const link = `${window.location.origin}/?guest=${guest.token}`;
 
-        const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(
-          message,
-        )}`;
+    const message = [
+      `Dear ${guest.name},`,
+      ``,
+      `We are pleased to invite you to our wedding.`,
+      ``,
+      `Kindly check for more information about the event schedule and venue location by visiting:`,
+      ``,
+      link,
+      ``,
+      `It would be a great honor for us if you could attend and give us your blessing and prayers.`,
+      ``,
+      `Warm Regards,`,
+      `Imam & Rifka`,
+    ].join("\r\n");
 
-        window.open(whatsappUrl, "_blank");
-      }}
-    >
-      Kirim WhatsApp
-    </button>
+    const whatsappUrl =
+      `https://api.whatsapp.com/send?text=` +
+      encodeURIComponent(message);
 
-    <button
-      className="button button--danger"
-      onClick={() => deleteGuest(guest.id, guest.name)}
-    >
-      Hapus
-    </button>
-  </div>
+    window.open(whatsappUrl, "_blank");
+  }}
+>
+  Kirim WhatsApp
+</button>
+
+  <button
+    className="button button--danger"
+    onClick={() => deleteGuest(guest.id, guest.name)}
+  >
+    Hapus
+  </button>
+</div>
 </td>
                       </tr>
                     );
