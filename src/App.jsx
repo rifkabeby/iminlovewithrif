@@ -1242,7 +1242,7 @@ export default function App() {
           <div className="eyebrow">THE WEDDING OF</div>
           <h1>
             Imam
-            <span>&</span>
+           We are pleased to invite you to our wedding. Kindly check for more information about the event schedule and venue location by visiting: 
             Rifka
           </h1>
           <p>Memuat undangan...</p>

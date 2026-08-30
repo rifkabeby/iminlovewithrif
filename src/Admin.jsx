@@ -563,18 +563,20 @@ export default function Admin() {
     <button
       className="button"
       onClick={() => {
-        const message = `Dear ${guest.name},
-
-We are pleased to invite you to our wedding.
-
-Kindly check for more information about the event schedule and venue location by visiting:
-
-${link}
-
-It would be a great honor for us if you could attend and give us your blessing and prayers.
-
-Warm Regards,
-Imam & Rifka`;
+        const message = [
+  `Dear ${guest.name},`,
+  ``,
+  `We are pleased to invite you to our wedding.`,
+  ``,
+  `Kindly check for more information about the event schedule and venue location by visiting:`,
+  ``,
+  `${link}`,
+  ``,
+  `It would be a great honor for us if you could attend and give us your blessing and prayers.`,
+  ``,
+  `Warm Regards,`,
+  `Imam & Rifka`,
+].join("\n");
 
         const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(
           message,
