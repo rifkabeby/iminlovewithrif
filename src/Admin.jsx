@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { supabase } from "./lib/supabase";
+import * as XLSX from "xlsx";
 
 function createSlug(name) {
   return name
@@ -55,6 +56,167 @@ export default function Admin() {
 
     setGuests(data || []);
   };
+  const handleExcelUpload = async (e) => {
+  const file = e.target.files?.[0];
+
+  if (!file) return;
+
+  try {
+    // =========================
+    // 1. BACA FILE EXCEL
+    // =========================
+    const arrayBuffer = await file.arrayBuffer();
+
+    const workbook = XLSX.read(arrayBuffer, {
+      type: "array",
+    });
+
+    const sheetName = workbook.SheetNames[0];
+    const worksheet = workbook.Sheets[sheetName];
+
+    const rows = XLSX.utils.sheet_to_json(worksheet, {
+      header: 1,
+      defval: "",
+    });
+
+    console.log("Excel rows:", rows);
+
+    // =========================
+    // 2. AMBIL NAMA DARI EXCEL
+    // =========================
+    // Baris pertama dianggap header
+    const names = rows
+      .slice(1)
+      .map((row) => String(row[0] || "").trim())
+      .filter((name) => name !== "");
+
+    console.log("Nama dari Excel:", names);
+
+    if (names.length === 0) {
+      alert("Tidak ada nama tamu yang ditemukan di Excel.");
+      e.target.value = "";
+      return;
+    }
+
+    // =========================
+    // 3. AMBIL DATA TAMU DI DB
+    // =========================
+    const { data: existingGuests, error: existingError } = await supabase
+      .from("guests")
+      .select("id, name, slug, token, name_style");
+
+    if (existingError) {
+      throw existingError;
+    }
+
+    console.log("Guest di database:", existingGuests);
+
+    // =========================
+    // 4. CEK NAMA YANG SUDAH ADA
+    // =========================
+    const existingNames = new Set(
+      (existingGuests || []).map((guest) =>
+        guest.name.trim().toLowerCase()
+      )
+    );
+
+    // INI PENTING:
+    // newNames HARUS dibuat sebelum digunakan
+    const newNames = names.filter(
+      (name) => !existingNames.has(name.toLowerCase())
+    );
+
+    console.log("Nama baru:", newNames);
+
+    if (newNames.length === 0) {
+      alert("Semua nama dari Excel sudah ada di database.");
+      e.target.value = "";
+      return;
+    }
+
+    // =========================
+    // 5. BUAT SLUG
+    // =========================
+    const createSlug = (name) => {
+      return name
+        .toLowerCase()
+        .trim()
+        .replace(/[^\p{L}\p{N}\s-]/gu, "")
+        .replace(/\s+/g, "-")
+        .replace(/-+/g, "-");
+    };
+
+    // Slug yang sudah digunakan
+    const usedSlugs = new Set(
+      (existingGuests || [])
+        .map((guest) => guest.slug)
+        .filter(Boolean)
+        .map((slug) => slug.toLowerCase())
+    );
+
+    // =========================
+    // 6. SIAPKAN DATA UNTUK INSERT
+    // =========================
+    const guestsToInsert = [];
+
+    newNames.forEach((name) => {
+      const baseSlug = createSlug(name);
+
+      let slug = baseSlug;
+      let counter = 2;
+
+      // Kalau slug sudah digunakan,
+      // otomatis menjadi -2, -3, dst.
+      while (usedSlugs.has(slug.toLowerCase())) {
+        slug = `${baseSlug}-${counter}`;
+        counter++;
+      }
+
+      usedSlugs.add(slug.toLowerCase());
+
+      guestsToInsert.push({
+        name: name,
+        slug: slug,
+        token: crypto.randomUUID(),
+        name_style: "without_title",
+      });
+    });
+
+    console.log("Data yang akan dimasukkan:", guestsToInsert);
+
+    // =========================
+    // 7. INSERT KE DATABASE
+    // =========================
+    const { error: insertError } = await supabase
+      .from("guests")
+      .insert(guestsToInsert);
+
+    if (insertError) {
+      throw insertError;
+    }
+
+    // =========================
+    // 8. REFRESH DATA
+    // =========================
+    await loadData();
+
+    alert(
+      `Berhasil menambahkan ${guestsToInsert.length} tamu baru.\n\n` +
+      `${names.length - newNames.length} nama sudah ada dan dilewati.`
+    );
+
+    // Reset input
+    e.target.value = "";
+  } catch (error) {
+    console.error("Gagal membaca Excel:", error);
+
+    alert(`Gagal upload Excel: ${error.message}`);
+
+    e.target.value = "";
+  }
+};
+
+
 
   const handleGuestCSV = async (e) => {
     const file = e.target.files?.[0];
@@ -345,29 +507,29 @@ export default function Admin() {
     setUpdatingGuest(null);
   };
   const updateNameStyle = async (guestId, style) => {
-  const { error } = await supabase
-    .from("guests")
-    .update({
-      name_style: style,
-    })
-    .eq("id", guestId);
+    const { error } = await supabase
+      .from("guests")
+      .update({
+        name_style: style,
+      })
+      .eq("id", guestId);
 
-  if (error) {
-    console.error("Update name style error:", error);
-    return;
-  }
+    if (error) {
+      console.error("Update name style error:", error);
+      return;
+    }
 
-  setGuests((current) =>
-    current.map((guest) =>
-      guest.id === guestId
-        ? {
-            ...guest,
-            name_style: style,
-          }
-        : guest,
-    ),
-  );
-};
+    setGuests((current) =>
+      current.map((guest) =>
+        guest.id === guestId
+          ? {
+              ...guest,
+              name_style: style,
+            }
+          : guest,
+      ),
+    );
+  };
 
   return (
     <div className="admin-page">
@@ -521,7 +683,29 @@ export default function Admin() {
 
               <p>Import daftar tamu dan buat link undangan personal.</p>
             </div>
+            <div className="admin-actions">
+              <button className="button" onClick={loadData} disabled={loading}>
+                {loading ? "Memuat..." : "Refresh"}
+              </button>
 
+              <label className="button button--gold">
+                Upload Excel
+                <input
+                  type="file"
+                  accept=".xlsx,.xls"
+                  onChange={handleExcelUpload}
+                  hidden
+                />
+              </label>
+
+              <button
+                className="button button--gold"
+                onClick={() => exportRSVP(rsvps)}
+                disabled={rsvps.length === 0}
+              >
+                Export CSV
+              </button>
+            </div>
             <label className="button button--gold admin-upload">
               {importing ? "Importing..." : "Import CSV"}
 
