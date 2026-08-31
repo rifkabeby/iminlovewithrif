@@ -22,8 +22,8 @@ export default function Admin() {
   const [guests, setGuests] = useState([]);
   const [importing, setImporting] = useState(false);
   const [importMessage, setImportMessage] = useState("");
-  const [guestPage, setGuestPage] = useState(1);
-  const guestsPerPage = 5;
+  // const [guestPage, setGuestPage] = useState(1);
+  // const guestsPerPage = 5;
 
   const [guestSearch, setGuestSearch] = useState("");
   const [showAddGuest, setShowAddGuest] = useState(false);
@@ -33,7 +33,7 @@ export default function Admin() {
   const [rsvpPage, setRsvpPage] = useState(1);
   const rsvpsPerPage = 10;
   const rsvpStartIndex = (rsvpPage - 1) * rsvpsPerPage;
-
+  const [updatingGuest, setUpdatingGuest] = useState(null);
   const paginatedRsvps = rsvps.slice(
     rsvpStartIndex,
     rsvpStartIndex + rsvpsPerPage,
@@ -103,6 +103,7 @@ export default function Admin() {
 
       const guestsToInsert = names.map((name) => ({
         name,
+        token: crypto.randomUUID().replace(/-/g, ""),
         slug: createSlug(name),
       }));
 
@@ -304,14 +305,70 @@ export default function Admin() {
   const filteredGuests = guests.filter((guest) =>
     guest.name?.toLowerCase().includes(guestSearch.toLowerCase()),
   );
-  const totalGuestPages = Math.ceil(filteredGuests.length / guestsPerPage);
+  // const totalGuestPages = Math.ceil(filteredGuests.length / guestsPerPage);
 
-  const guestStartIndex = (guestPage - 1) * guestsPerPage;
+  // const guestStartIndex = (guestPage - 1) * guestsPerPage;
 
-  const paginatedGuests = filteredGuests.slice(
-    guestStartIndex,
-    guestStartIndex + guestsPerPage,
+  // const paginatedGuests = filteredGuests.slice(
+  //   guestStartIndex,
+  //   guestStartIndex + guestsPerPage,
+  // );
+  const toggleInvitationSent = async (guest) => {
+    setUpdatingGuest(guest.id);
+
+    const newStatus = !guest.invitation_sent;
+
+    const { error } = await supabase
+      .from("guests")
+      .update({
+        invitation_sent: newStatus,
+      })
+      .eq("id", guest.id);
+
+    if (error) {
+      console.error("Update invitation status error:", error);
+      setUpdatingGuest(null);
+      return;
+    }
+
+    setGuests((current) =>
+      current.map((item) =>
+        item.id === guest.id
+          ? {
+              ...item,
+              invitation_sent: newStatus,
+            }
+          : item,
+      ),
+    );
+
+    setUpdatingGuest(null);
+  };
+  const updateNameStyle = async (guestId, style) => {
+  const { error } = await supabase
+    .from("guests")
+    .update({
+      name_style: style,
+    })
+    .eq("id", guestId);
+
+  if (error) {
+    console.error("Update name style error:", error);
+    return;
+  }
+
+  setGuests((current) =>
+    current.map((guest) =>
+      guest.id === guestId
+        ? {
+            ...guest,
+            name_style: style,
+          }
+        : guest,
+    ),
   );
+};
+
   return (
     <div className="admin-page">
       <header className="admin-header">
@@ -521,6 +578,7 @@ export default function Admin() {
                   <th>RSVP</th>
                   <th>Jumlah</th>
                   <th>Personalized Link</th>
+                  <th>Undangan</th>
                   <th>Aksi</th>
                 </tr>
               </thead>
@@ -528,10 +586,11 @@ export default function Admin() {
               <tbody>
                 {guests.length === 0 ? (
                   <tr>
-                    <td colSpan="5">Belum ada tamu.</td>
+                    <td colSpan="6">Belum ada tamu.</td>
                   </tr>
                 ) : (
-                  paginatedGuests.map((guest) => {
+                  // paginatedGuests.map((guest) => {
+                  filteredGuests.map((guest) => {
                     const link = `${window.location.origin}/?guest=${guest.token}`;
 
                     const rsvp = rsvps.find(
@@ -555,56 +614,82 @@ export default function Admin() {
 
                         <td>{rsvp ? rsvp.guests : "-"}</td>
                         <td>
+                          <label className="guest-sent-checkbox">
+                            <input
+                              type="checkbox"
+                              checked={guest.invitation_sent || false}
+                              disabled={updatingGuest === guest.id}
+                              onChange={() => toggleInvitationSent(guest)}
+                            />
+
+                            <span>
+                              {guest.invitation_sent
+                                ? "Sudah dikirim"
+                                : "Belum dikirim"}
+                            </span>
+                          </label>
+                          <select
+                            value={guest.name_style || "without_title"}
+                            onChange={(e) =>
+                              updateNameStyle(guest.id, e.target.value)
+                            }
+                          >
+                            <option value="without_title">Tanpa Gelar</option>
+
+                            <option value="with_title">Dengan Gelar</option>
+                          </select>
+                        </td>
+                        <td>
                           <small>{link}</small>
                         </td>
 
                         <td>
-  <div className="admin-guest-actions">
- <button
-  className="button"
-  onClick={() => {
-    const link = `${window.location.origin}/?guest=${guest.token}`;
+                          <div className="admin-guest-actions">
+                            <button
+                              className="button"
+                              onClick={() => {
+                                const link = `${window.location.origin}/?guest=${guest.token}`;
 
-    const message = [
-      `Dear ${guest.name},`,
-      ``,
-      `We are pleased to invite you to our wedding.`,
-      ``,
-      `Kindly check for more information about the event schedule and venue location by visiting:`,
-      ``,
-      link,
-      ``,
-      `It would be a great honor for us if you could attend and give us your blessing and prayers.`,
-      ``,
-      `Warm Regards,`,
-      `Imam & Rifka`,
-    ].join("\r\n");
+                                const message = [
+                                  `Dear ${guest.name},`,
+                                  ``,
+                                  `We are pleased to invite you to our wedding.`,
+                                  ``,
+                                  `Kindly check for more information about the event schedule and venue location by visiting:`,
+                                  ``,
+                                  link,
+                                  ``,
+                                  `It would be a great honor for us if you could attend and give us your blessing and prayers.`,
+                                  ``,
+                                  `Warm Regards,`,
+                                  `Imam & Rifka`,
+                                ].join("\r\n");
 
-    const whatsappUrl =
-      `https://api.whatsapp.com/send?text=` +
-      encodeURIComponent(message);
+                                const whatsappUrl =
+                                  `https://api.whatsapp.com/send?text=` +
+                                  encodeURIComponent(message);
 
-    window.open(whatsappUrl, "_blank");
-  }}
->
-  Kirim WhatsApp
-</button>
+                                window.open(whatsappUrl, "_blank");
+                              }}
+                            >
+                              Kirim WhatsApp
+                            </button>
 
-  <button
-    className="button button--danger"
-    onClick={() => deleteGuest(guest.id, guest.name)}
-  >
-    Hapus
-  </button>
-</div>
-</td>
+                            <button
+                              className="button button--danger"
+                              onClick={() => deleteGuest(guest.id, guest.name)}
+                            >
+                              Hapus
+                            </button>
+                          </div>
+                        </td>
                       </tr>
                     );
                   })
                 )}
               </tbody>
             </table>
-            <div className="admin-pagination">
+            {/* <div className="admin-pagination">
               <div className="admin-pagination__info">
                 Menampilkan{" "}
                 <strong>
@@ -645,7 +730,7 @@ export default function Admin() {
                   Berikutnya →
                 </button>
               </div>
-            </div>
+            </div> */}
           </div>
         </section>
         {/* =========================

@@ -3679,3 +3679,15 @@ button.button.button--gold:disabled {
   opacity: 1 !important;
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55) !important;
 }
+.admin-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: auto;
+  max-height: 500px;
+}
+.admin-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #fff;
+}

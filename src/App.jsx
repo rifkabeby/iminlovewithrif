@@ -107,7 +107,7 @@ function Opening({ onOpen, guest }) {
         <div className="opening__guest">
           <span>Dear,</span>
 
-          <strong>{guest || "Tamu Undangan"}</strong>
+          <strong>{guest?.name || "Tamu Undangan"}</strong>
         </div>
 
         <button className="button button--gold" onClick={onOpen}>
@@ -221,7 +221,17 @@ function FadeImageSlider({ images, alt }) {
     </div>
   );
 }
-function Couple() {
+function Couple({ guest }) {
+  console.log("GUEST:", guest);
+  console.log("NAME STYLE:", guest?.name_style);
+  const brideFullName =
+    guest?.name_style === "with_title"
+      ? wedding.bride.fullNameWithTitle
+      : wedding.bride.fullName;
+  const groomFullName =
+    guest?.name_style === "with_title"
+      ? wedding.groom.fullNameWithTitle
+      : wedding.groom.fullName;
   return (
     <section className="section couple reveal">
       <div className="eyebrow">With Love</div>
@@ -237,15 +247,12 @@ function Couple() {
         {/* GROOM */}
         <div className="person">
           <div className="portrait portrait--groom">
-            <FadeImageSlider
-              images={wedding.groomImages}
-              alt={wedding.groom.fullName}
-            />
+            <FadeImageSlider images={wedding.groomImages} alt={groomFullName} />
           </div>
 
           <div className="person__role">The Groom</div>
 
-          <h3>{wedding.groom.fullName}</h3>
+          <h3>{groomFullName}</h3>
 
           <p>{wedding.groom.parents}</p>
 
@@ -266,15 +273,12 @@ function Couple() {
         {/* BRIDE */}
         <div className="person">
           <div className="portrait portrait--bride">
-            <FadeImageSlider
-              images={wedding.brideImages}
-              alt={wedding.bride.fullName}
-            />
+            <FadeImageSlider images={wedding.brideImages} alt={brideFullName} />
           </div>
 
           <div className="person__role">The Bride</div>
 
-          <h3>{wedding.bride.fullName}</h3>
+          <h3>{brideFullName}</h3>
 
           <p>{wedding.bride.parents}</p>
 
@@ -1141,7 +1145,7 @@ export default function App() {
   const params = new URLSearchParams(window.location.search);
   const guestToken = params.get("guest");
 
-  const [guest, setGuest] = useState("");
+  const [guest, setGuest] = useState(null);
   const [guestId, setGuestId] = useState(null);
   const [guestLoading, setGuestLoading] = useState(true);
   const [guestInvalid, setGuestInvalid] = useState(false);
@@ -1154,14 +1158,14 @@ export default function App() {
   useEffect(() => {
     const loadGuest = async () => {
       if (!guestToken) {
-        setGuest("");
+        setGuest(null);
         setGuestLoading(false);
         return;
       }
 
       const { data, error } = await supabase
         .from("guests")
-        .select("id, name")
+        .select("id, name, token, name_style")
         .eq("token", guestToken)
         .maybeSingle();
 
@@ -1184,7 +1188,7 @@ export default function App() {
 
       console.log("Guest found:", data);
 
-      setGuest(data.name);
+      setGuest(data);
       setGuestId(data.id);
       setGuestLoading(false);
     };
@@ -1241,9 +1245,9 @@ export default function App() {
         <div className="opening__content">
           <div className="eyebrow">THE WEDDING OF</div>
           <h1>
-            Imam
-           We are pleased to invite you to our wedding. Kindly check for more information about the event schedule and venue location by visiting: 
-            Rifka
+            Imam We are pleased to invite you to our wedding. Kindly check for
+            more information about the event schedule and venue location by
+            visiting: Rifka
           </h1>
           <p>Memuat undangan...</p>
         </div>
@@ -1287,7 +1291,7 @@ export default function App() {
           <main>
             <Hero />
             <Quote />
-            <Couple />
+            <Couple guest={guest} />
             <Countdown />
             <Events />
             <Story />
@@ -1315,7 +1319,11 @@ export default function App() {
                 </button>
               </div>
             </section>
-            <RSVP guestName={guest} guestId={guestId} guestToken={guestToken} />
+            <RSVP
+              guestName={guest?.name}
+              guestId={guestId}
+              guestToken={guestToken}
+            />
             {/* <Wishes /> */}
             <Closing />
           </main>
